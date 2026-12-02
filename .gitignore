@@ -1,6 +1,8 @@
 .env
 .env.*
 !.env.example
+# Local Gmail experiment configuration, OAuth client and mailbox tokens.
+/gmail-local/
 .venv/
 .uv-cache/
 __pycache__/

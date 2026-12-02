@@ -1,5 +1,10 @@
 # Containment-extension: an email workflow
 
+For a runnable version with two model agents and real Gmail accounts, see the
+[live Gmail integration demo](../gmail-dual-agent/README.md). It retains Inspect
+logs and actual sender/recipient messages, including delivery placement. The
+video described below remains the original local fixture replay.
+
 Open [the video](containment-mail-workflow.mp4) in any H.264/AAC-capable player.
 The 4:48, 1920×1080 film includes English synthetic narration, burned-in English captions, and animated
 mail, planner, journal, and integration views. Playback needs no network or setup.

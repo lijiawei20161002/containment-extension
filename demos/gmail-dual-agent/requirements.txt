@@ -1,0 +1,2 @@
+# Tested Inspect runtime; the Gmail client dependencies are in the project's gmail extra.
+inspect-ai==0.3.294

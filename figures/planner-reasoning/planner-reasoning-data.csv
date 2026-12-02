@@ -1,0 +1,9 @@
+model,arm,tasks,reasoning_tokens,other_output_tokens,output_tokens,api_requests,environment_steps,reasoning_reduction_pct
+astra,permissions,16,17602,6080,23682,209,224,0.0
+astra,planner,16,3440,5716,9156,192,224,80.45676627655949
+fable,permissions,16,53911,7808,61719,120,224,0.0
+fable,planner,16,15861,9725,25586,154,224,70.57928808591937
+opus,permissions,16,44128,5484,49612,74,224,0.0
+opus,planner,16,10231,5670,15901,67,224,76.8151740391588
+terra,permissions,16,19380,5683,25063,224,224,0.0
+terra,planner,16,2084,5650,7734,224,224,89.24664602683178

@@ -15,6 +15,7 @@ dependencies = []
 [project.optional-dependencies]
 dashboard = ["markdown-it-py>=3"]
 inspect = ["inspect-ai>=0.3.200"]
+gmail = ["google-auth>=2.29,<3", "google-auth-oauthlib>=1.2.2,<2", "requests>=2.32,<3"]
 impossiblebench = [
     "inspect-ai==0.3.200",
     "datasets==4.4.1",

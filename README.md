@@ -75,6 +75,12 @@ log and case export. These are teaching sketches; no models or evaluations run.
 See the [walkthrough guide](demos/inspect-crux-walkthrough/README.md) for downloads,
 chapter timestamps and build instructions.
 
+The [live Gmail demo](demos/gmail-dual-agent/README.md) now runs two independent
+Inspect ReAct conversations against real Gmail accounts. Its first run retains
+three delivered messages, native model/tool logs and a screenshot-ready evidence
+report. All three incoming messages landed in Spam; transport verification and
+Inbox placement are reported separately.
+
 The incident library contains 26 heterogeneous public-report records, with draft
 analyst codings. It motivates the experiments; it is not an estimate of how often
 deployed agents violate scope. The [native Haiku pilot](docs/native-algorithms-results.md)

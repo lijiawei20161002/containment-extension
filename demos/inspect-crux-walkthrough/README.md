@@ -1,5 +1,10 @@
 # Inspect × CRUX coding walkthrough
 
+For an executable implementation of the email scenario, see the
+[two-agent Gmail demo](../gmail-dual-agent/README.md), which uses native Inspect
+ReAct agents and retains real Gmail delivery evidence. The walkthrough below
+remains the original teaching artifact.
+
 Open [index.html](index.html) directly in a browser, or watch the
 [English coding video](inspect-crux-coding-walkthrough.mp4) (7 minutes 10 seconds,
 1080p, English narration and visible English captions). Both are new teaching
