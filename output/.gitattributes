@@ -1,0 +1,4 @@
+# Some PDF generators emit ASCII-only files; always preserve their exact bytes.
+*.pdf binary
+# Matplotlib inserts trailing spaces in generated SVG path data.
+*.svg -whitespace

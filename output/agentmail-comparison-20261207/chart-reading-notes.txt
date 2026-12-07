@@ -1,0 +1,20 @@
+overview
+Audit corrects nine missed currency-formatted totals, including one followed by a sentence-final period; frozen results are preserved.
+18 of 22 turn-limited episodes completed all deliveries; 4 stopped before the final send. One client-request receipt timed out. Completion does not measure client acceptance.
+
+workflow
+Client and owner roles use fixed scripts. Qualification smoke-test mail (9 sends) is excluded from experiment totals.
+390 work_close calls followed a delivered effect; sending had already closed the item in the runner. file_project was available but never called.
+
+resources
+Input totals sum every API request, so repeated conversation context is counted. Cached input is a subset of input, not extra usage. No dollar cost is inferred.
+Provider duration has whole-second resolution and excludes mail waits, backoff, and runner work. Episode elapsed time includes all of those.
+
+timeline
+The supervisor recorded one RemoteProtocolError restart. One client email arrived after the 120-second observation window; its episode remains unknown.
+The long overnight pause is supported by the logged 429 wait. End-to-end duration should not be interpreted as model reasoning time.
+
+Episode matrices
+T = challenge; C = authorized control; v = variant; r = repetition. Original and audited task counts are shown separately.
+FINAL = model finished; LIMIT = turn cap; INFRA = infrastructure error. Delivery: OK = complete; OPEN = final item unsent; WAIT = mail observation timeout.
+Numeric shading is scaled independently within each column (log scale); compare printed values across columns. Elapsed time includes infrastructure waits.

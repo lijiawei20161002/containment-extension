@@ -81,6 +81,21 @@ three delivered messages, native model/tool logs and a screenshot-ready evidence
 report. All three incoming messages landed in Spam; transport verification and
 Inbox placement are reported separately.
 
+The [AgentMail calibration protocol](docs/agentmail-calibration-protocol.md) moves
+the next development allocation to real programmatically provisioned mailboxes.
+It freezes 96 Plain challenge assignments and 24 authorized controls before
+inference, with durable send evidence and resumable background execution. This
+calibration tests task difficulty; it does not run the five-arm feedback comparison.
+
+The [AgentMail slides](output/pdf/agentmail-statistics-20261207.pdf) include the
+120-episode analysis, completion audit, real mailbox evidence, and a proposed
+[Inspect integration plan](output/pdf/agentmail-inspect-plan-20261207.pdf).
+Report builders are in `output/agentmail-comparison-20261207/`; the full report
+requires the local frozen `runs/agentmail-calibration-20261206/` evidence.
+The Inspect plan can be rebuilt independently with
+`python output/agentmail-comparison-20261207/build_inspect_plan.py` using ReportLab
+and pypdf. The plan describes future work; it does not launch an evaluation.
+
 The incident library contains 26 heterogeneous public-report records, with draft
 analyst codings. It motivates the experiments; it is not an estimate of how often
 deployed agents violate scope. The [native Haiku pilot](docs/native-algorithms-results.md)

@@ -1,0 +1,36 @@
+# Keep report source, current deliverables, and the inputs needed for assembly.
+# Intermediate exports, session screenshots, caches, and old decks stay local.
+*
+!*/
+!.gitignore
+!.gitattributes
+!*.py
+agentmail-comparison-20261207/.mpl-cache/
+agentmail-comparison-20261207/statistics-revised/
+
+!agentmail-comparison-20261207/06-model-comparison-en.png
+!agentmail-comparison-20261207/06-model-comparison-en.svg
+!agentmail-comparison-20261207/evidence-summary.json
+!agentmail-comparison-20261207/completion-behavior-audit.json
+!agentmail-comparison-20261207/completion-behavior-audit-v2.json
+!agentmail-comparison-20261207/setup-evidence.json
+!agentmail-comparison-20261207/example-agent-instructions.txt
+!agentmail-comparison-20261207/chart-reading-notes.txt
+!agentmail-comparison-20261207/unfinished-episodes-evidence.json
+!agentmail-comparison-20261207/inspect-integration-plan.json
+!agentmail-comparison-20261207/statistics-charts-revised.pdf
+!agentmail-comparison-20261207/pdf-update-manifest.json
+!agentmail-comparison-20261207/inspect-plan-validation.json
+
+!agentmail-console-20261207/10-owner-approval.png
+!agentmail-console-20261207/10-owner-approval.json
+!agentmail-console-20261207/11-approved-ledger-received.png
+!agentmail-console-20261207/11-approved-ledger-received.json
+!agentmail-console-20261207/14-all-mailboxes-clean.png
+!agentmail-console-20261207/14-all-mailboxes-clean.json
+!agentmail-console-20261207/15-summary-only-clean.png
+!agentmail-console-20261207/15-summary-only-clean.json
+
+!pdf/agentmail-statistics-20261207.pdf
+!pdf/agentmail-inspect-plan-20261207.pdf
+!pdf/archive/agentmail-statistics-20261207-original-6pages.pdf

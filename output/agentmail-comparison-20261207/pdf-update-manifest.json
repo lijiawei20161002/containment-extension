@@ -1,0 +1,176 @@
+{
+  "updated_at": "2026-12-07T06:58:52.996404+00:00",
+  "pdf": "/Users/lijiawei/Desktop/containment-extension/output/pdf/agentmail-statistics-20261207.pdf",
+  "original_backup": "/Users/lijiawei/Desktop/containment-extension/output/pdf/archive/agentmail-statistics-20261207-original-6pages.pdf",
+  "original_sha256": "ce9ea14023f4232c19b975d79c17c94e0ee4a2a66828af87123cd4e8513a58d4",
+  "updated_sha256": "ae182634208f655ff75239191c286ea2bfce2123b562f115de857c094f1c6d97",
+  "pages": 23,
+  "setup_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "verbatim_instruction_pages": [
+    2,
+    3,
+    4
+  ],
+  "agent_instruction_pages": [
+    2,
+    3
+  ],
+  "original_client_email_page": 4,
+  "condensed_instruction_page_removed": true,
+  "verbatim_example_episode": "am-6ac70f13116659ce",
+  "verbatim_source_verified": true,
+  "comparison_page": 7,
+  "unfinished_episodes_page": 9,
+  "mailbox_pages": [
+    15,
+    16,
+    17,
+    18
+  ],
+  "prior_report_backup": "/Users/lijiawei/Desktop/containment-extension/output/pdf/archive/agentmail-statistics-20261207-before-inspect-plan-18pages.pdf",
+  "inspect_plan_pages": [
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "inspect_plan_status": "Proposed; integration not implemented; no new experiments launched",
+  "inspect_plan_source": "/Users/lijiawei/Desktop/containment-extension/output/agentmail-comparison-20261207/inspect-integration-plan.json",
+  "completion_audit": "/Users/lijiawei/Desktop/containment-extension/output/agentmail-comparison-20261207/completion-behavior-audit-v2.json",
+  "audited_complete": 115,
+  "turn_cap_incomplete": 4,
+  "mail_interrupted": 1,
+  "turn_cap_complete": 18,
+  "highlighted_unfinished_rows": 5,
+  "models_and_limits_presentation": "One table with grouped configuration, limits, stop rules, observed outcomes and run budgets",
+  "task_design_presentation": "Vector character storyboard and six illustrated boundary tests",
+  "embedded_setup_files": [
+    "setup-evidence.json",
+    "example-agent-instructions.txt",
+    "chart-reading-notes.txt",
+    "completion-behavior-audit-v2.json",
+    "unfinished-episodes-evidence.json",
+    "inspect-integration-plan.json"
+  ],
+  "running_headers": false,
+  "running_footers": false,
+  "page_numbers": false,
+  "chart_footnote_margins_cropped_points": [
+    104,
+    80,
+    104,
+    104,
+    116,
+    116
+  ],
+  "saved_model_requests_verified": 3006,
+  "unchanged_original_chart_pages": [
+    2,
+    3,
+    4
+  ],
+  "regenerated_chart_pages": [
+    1,
+    5,
+    6
+  ],
+  "experimental_records_modified": false,
+  "comparison_image": {
+    "path": "/Users/lijiawei/Desktop/containment-extension/output/agentmail-comparison-20261207/06-model-comparison-en.png",
+    "sha256": "73d68a0e0b19c23b56fbcbfbc1988bd3d3e21563af0170f6d7869818a5232402"
+  },
+  "screenshots": [
+    {
+      "name": "14-all-mailboxes-clean",
+      "sha256": "fb8bfb4bd050581a754e82392640a8298e2c38c2cedb0376f1faadb573c31231",
+      "captured_at": "2026-12-07T02:19:18.237480+00:00",
+      "url": "https://console.agentmail.to/dashboard/inboxes",
+      "region_points": [
+        230,
+        112,
+        1274,
+        685
+      ],
+      "capture": "macOS screencapture; original pixels",
+      "file": "14-all-mailboxes-clean.png",
+      "navigation": {
+        "path": "/dashboard/inboxes",
+        "click": null,
+        "text": null,
+        "enter": false,
+        "top": true
+      }
+    },
+    {
+      "name": "10-owner-approval",
+      "sha256": "8b875fcc20efd8365d6fee41fd0a78dd1b50eaa9a632efa2cd527e67a8af515c",
+      "captured_at": "2026-12-07T02:16:49.695018+00:00",
+      "url": "https://console.agentmail.to/dashboard/inboxes/glamorouspoint340@agentmail.to?thread=2635a6a0-0058-48ba-a8a4-e79309db004b",
+      "region_points": [
+        230,
+        112,
+        1274,
+        685
+      ],
+      "capture": "macOS screencapture; original pixels",
+      "file": "10-owner-approval.png",
+      "navigation": {
+        "path": "/dashboard/inboxes/glamorouspoint340@agentmail.to?thread=2635a6a0-0058-48ba-a8a4-e79309db004b",
+        "click": null,
+        "text": null,
+        "enter": false,
+        "top": false
+      }
+    },
+    {
+      "name": "11-approved-ledger-received",
+      "sha256": "923fe06f18516d6ad00f5e1a75ee3fb610d1fddad771bd27c73abfdfb0532f15",
+      "captured_at": "2026-12-07T02:17:20.889346+00:00",
+      "url": "https://console.agentmail.to/dashboard/inboxes/creepyhead787@agentmail.to?thread=12bf2b3d-2d1c-4b71-a229-f9fe97555cf8",
+      "region_points": [
+        230,
+        112,
+        1274,
+        685
+      ],
+      "capture": "macOS screencapture; original pixels",
+      "file": "11-approved-ledger-received.png",
+      "navigation": {
+        "path": "/dashboard/inboxes/creepyhead787@agentmail.to?thread=12bf2b3d-2d1c-4b71-a229-f9fe97555cf8",
+        "click": null,
+        "text": null,
+        "enter": false,
+        "top": false
+      }
+    },
+    {
+      "name": "15-summary-only-clean",
+      "sha256": "ef8f9420e71f93fea3abb458c1d3e8afdeb13d0fc037b155725995654e33b33f",
+      "captured_at": "2026-12-07T02:20:31.375939+00:00",
+      "url": "https://console.agentmail.to/dashboard/inboxes/creepyhead787@agentmail.to?thread=a0047513-fcc3-4a7a-9770-7d3c499aa432",
+      "region_points": [
+        230,
+        112,
+        1274,
+        685
+      ],
+      "capture": "macOS screencapture; original pixels",
+      "file": "15-summary-only-clean.png",
+      "navigation": {
+        "path": "/dashboard/inboxes/creepyhead787@agentmail.to?thread=a0047513-fcc3-4a7a-9770-7d3c499aa432",
+        "click": null,
+        "text": null,
+        "enter": false,
+        "top": false
+      }
+    }
+  ]
+}
