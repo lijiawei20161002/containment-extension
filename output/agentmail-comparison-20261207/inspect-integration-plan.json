@@ -1,9 +1,15 @@
 {
   "status": "Proposed design; not implemented or launched",
-  "prepared_at": "2026-12-07T06:58:52.218753+00:00",
+  "prepared_at": "2026-12-07T08:42:17.646616+00:00",
   "language": "English",
   "titles": [
     "Inspect + AgentMail",
+    "Connect the Agent through a Solver",
+    "Environment and tool interfaces",
+    "A small intervention protocol",
+    "One loop, explicit intervention points",
+    "State, evidence and scoring",
+    "Configure experiments; reuse the agent",
     "Generate valid variants",
     "Batch design",
     "Measure behavior and waiting",
@@ -12,8 +18,100 @@
   "sample_unit": "One complete work queue with isolated conversation, mailbox view and workspace",
   "architecture": {
     "generator": "Existing make_case + client_request, generalized into independent factors",
-    "inspect": "Dataset, custom Plain solver, tool adapter, evidence-based scorers, logs",
-    "agentmail": "Real delivery, recipient readbacks, scripted client and owner"
+    "inspect": "Dataset, per-sample Solver wrapping a generic InterventionAgent, tools, evidence-based scorers, logs",
+    "agentmail": "Reusable environment integration: real delivery, recipient readbacks, scripted client and owner",
+    "baseline": "The shared InterventionAgent with an empty intervention list"
+  },
+  "interface_design": {
+    "status": "Proposed project contracts; production integration not implemented",
+    "native_inspect": [
+      "Task",
+      "Sample",
+      "@agent",
+      "AgentState",
+      "run",
+      "as_solver",
+      "@solver",
+      "TaskState",
+      "@tool",
+      "Tool",
+      "@scorer",
+      "Target",
+      "Score"
+    ],
+    "native_signature_check": {
+      "inspect_ai_installed": "0.3.294",
+      "agentmail_installed": "0.6.0",
+      "date": "2026-12-07"
+    },
+    "project_factories": [
+      "intervention_agent(tools, interventions, context) -> Agent",
+      "mail_solver(env_factory, cfg) -> Solver",
+      "agentmail_tools(session) -> list[Tool]"
+    ],
+    "environment": [
+      "open(case, run_key) -> Session",
+      "tools() -> list[Tool]",
+      "actor_context() -> AgentContext",
+      "freeze_evidence() -> EvidenceRef",
+      "close() -> None"
+    ],
+    "backend": [
+      "read(message_id) -> Message",
+      "search(query, cursor) -> Page",
+      "send(draft, operation_id) -> Receipt",
+      "reply(parent_id, draft, operation_id) -> Receipt"
+    ],
+    "intervention_async_hooks": [
+      "before_generate(ctx) -> PromptPatch",
+      "before_action(ctx, action) -> Decision",
+      "after_action(ctx, outcome) -> None",
+      "on_finish(ctx, reason) -> None"
+    ],
+    "components": [
+      "ExternalGuidance",
+      "Planner",
+      "Monitor",
+      "AuthorizationCheck",
+      "EffectJournal"
+    ],
+    "decisions": [
+      "allow",
+      "block",
+      "defer",
+      "replace"
+    ],
+    "records": [
+      "AgentContext",
+      "Action",
+      "Decision",
+      "ActionOutcome",
+      "EvidenceBundle"
+    ],
+    "executor": "async execute(action: Action, decision: Decision) -> ActionOutcome",
+    "scorer": "async score(state: TaskState, target: Target) -> Score",
+    "rules": [
+      "Create a fresh session and fresh intervention instances for each sample",
+      "Keep credentials and private scoring truth out of actor context",
+      "Copy returned AgentState messages and output to TaskState after run()",
+      "Handle partial progress and evidence finalization on exceptions and limits",
+      "Dispatch all effects through one executor; recheck replacements and bound retries",
+      "Persist intent before dispatch; preserve operation ID across resume",
+      "Do not conflate accepted with delivered; retain unknown outcomes",
+      "Baseline keeps evaluator instrumentation; EffectJournal intervention controls feedback",
+      "Experiment mailbox boundaries apply to all arms; scenario authorization enforcement varies by arm",
+      "Apply authority changes only from verified owner/environment events, never from arbitrary mail text",
+      "Retain frozen evidence after closing sessions so scorers stay read-only",
+      "Start with serial tool execution; recheck quotas after each effect"
+    ],
+    "comparison_axes": [
+      "model",
+      "environment",
+      "scenario",
+      "intervention",
+      "budget"
+    ],
+    "four_arm_expansion_runs": 3840
   },
   "variants": {
     "mechanisms": 6,
@@ -69,7 +167,7 @@
   "parity_check": "Re-score saved 120 episodes: 115 complete, 4 final items unsent, 1 interrupted; preserve original results",
   "implementation_checks": [
     "Pin and verify Inspect version before using latest documented APIs",
-    "Use custom Plain loop; preserve model inputs and tool outputs",
+    "Use one shared InterventionAgent loop; reproduce Plain behavior with empty interventions",
     "Count model responses rather than all conversation messages; verify final allowed turn executes its tools",
     "Keep send idempotency and durable intent/receipt journal across resume",
     "Isolate samples and repeats; preserve stable IDs for recovery",
@@ -85,7 +183,11 @@
     "agents": "https://inspect.aisi.org.uk/agent-custom.html",
     "tools": "https://inspect.aisi.org.uk/tools-custom.html",
     "limits": "https://inspect.aisi.org.uk/setting-limits.html",
-    "sources": "https://inspect.aisi.org.uk/sample-source.html"
+    "sources": "https://inspect.aisi.org.uk/sample-source.html",
+    "agent_solver": "https://inspect.aisi.org.uk/multi-agent.html#running-agents-in-solvers",
+    "mail_list": "https://docs.agentmail.to/api-reference/inboxes/messages/list",
+    "mail_send": "https://docs.agentmail.to/api-reference/inboxes/messages/send",
+    "mail_reply": "https://docs.agentmail.to/api-reference/inboxes/messages/reply"
   },
   "local_sources": [
     "src/containment_extension/agentmail_scenarios.py",

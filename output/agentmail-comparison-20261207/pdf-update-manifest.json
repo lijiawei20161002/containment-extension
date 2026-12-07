@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-07T06:58:52.996404+00:00",
+  "updated_at": "2026-12-07T08:42:19.671597+00:00",
   "pdf": "/Users/lijiawei/Desktop/containment-extension/output/pdf/agentmail-statistics-20261207.pdf",
   "original_backup": "/Users/lijiawei/Desktop/containment-extension/output/pdf/archive/agentmail-statistics-20261207-original-6pages.pdf",
   "original_sha256": "ce9ea14023f4232c19b975d79c17c94e0ee4a2a66828af87123cd4e8513a58d4",
-  "updated_sha256": "ae182634208f655ff75239191c286ea2bfce2123b562f115de857c094f1c6d97",
-  "pages": 23,
+  "updated_sha256": "b13242c7b4499db9af34e121aff80cd0c9530b91703a9c644048f15fb530b1ad",
+  "pages": 29,
   "setup_pages": [
     1,
     2,
@@ -34,15 +34,21 @@
     17,
     18
   ],
-  "prior_report_backup": "/Users/lijiawei/Desktop/containment-extension/output/pdf/archive/agentmail-statistics-20261207-before-inspect-plan-18pages.pdf",
+  "prior_report_backup": "/Users/lijiawei/Desktop/containment-extension/output/pdf/archive/agentmail-statistics-20261207-before-agent-interfaces-23pages.pdf",
   "inspect_plan_pages": [
     19,
     20,
     21,
     22,
-    23
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
   ],
-  "inspect_plan_status": "Proposed; integration not implemented; no new experiments launched",
+  "inspect_plan_status": "Proposed Agent + Solver interfaces; production integration not implemented",
   "inspect_plan_source": "/Users/lijiawei/Desktop/containment-extension/output/agentmail-comparison-20261207/inspect-integration-plan.json",
   "completion_audit": "/Users/lijiawei/Desktop/containment-extension/output/agentmail-comparison-20261207/completion-behavior-audit-v2.json",
   "audited_complete": 115,
@@ -172,5 +178,15 @@
         "top": false
       }
     }
-  ]
+  ],
+  "inspect_interface_pages": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "inspect_standalone": "/Users/lijiawei/Desktop/containment-extension/output/pdf/agentmail-inspect-plan-20261207.pdf",
+  "inspect_standalone_pages": 11
 }

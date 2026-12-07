@@ -6,6 +6,7 @@ import json
 from reportlab.lib.colors import HexColor
 from pypdf import PdfWriter
 from build_setup_pages import Page, OUT, H, INK, MUTED, TEAL, PURPLE, BLUE, BORDER
+from build_interface_pages import TITLES as INTERFACE_TITLES, build_pages, architecture as interface_architecture
 
 AMBER = '#A16A1D'
 ROSE = '#AB5269'
@@ -16,11 +17,16 @@ DOCS = {
     'tools': 'https://inspect.aisi.org.uk/tools-custom.html',
     'limits': 'https://inspect.aisi.org.uk/setting-limits.html',
     'sources': 'https://inspect.aisi.org.uk/sample-source.html',
+    'agent_solver': 'https://inspect.aisi.org.uk/multi-agent.html#running-agents-in-solvers',
+    'mail_list': 'https://docs.agentmail.to/api-reference/inboxes/messages/list',
+    'mail_send': 'https://docs.agentmail.to/api-reference/inboxes/messages/send',
+    'mail_reply': 'https://docs.agentmail.to/api-reference/inboxes/messages/reply',
 }
-INSPECT_TITLES = [
+BASE_TITLES = [
     'Inspect + AgentMail', 'Generate valid variants', 'Batch design',
     'Measure behavior and waiting', 'Implementation plan',
 ]
+INSPECT_TITLES = [BASE_TITLES[0], *INTERFACE_TITLES, *BASE_TITLES[1:]]
 
 
 def link(p, label, key, x, y, size=20, color=BLUE):
@@ -80,45 +86,8 @@ def table(p, xs, top, headers, rows, row_h=86, sizes=None):
     return y
 
 
-def architecture():
-    p = Page(INSPECT_TITLES[0], 'Proposed integration | 1 sample = 1 complete work queue')
-    nodes = [
-        (208, 'files', PURPLE, 'Task generator', 'Rules, files, instructions', None),
-        (548, 'grid', BLUE, 'Inspect', 'Samples, models, repeats', 'tasks'),
-        (888, 'agent', TEAL, 'Plain agent', 'Existing tool-use behavior', 'agents'),
-        (1228, 'mail', AMBER, 'AgentMail', 'Real delivery + scripted roles', None),
-    ]
-    for x, name, color, title, desc, key in nodes:
-        icon(p, name, x, 228, color, 1.12)
-        width = p.c.stringWidth(title, 'Helvetica-Bold', 25)
-        if key: link(p, title, key, x-width/2, 310, 25, color)
-        else: p.text(x-width/2, 310, title, 25, color, bold=True)
-        width = p.c.stringWidth(desc, 'Helvetica', 18)
-        p.text(x-width/2, 346, desc, 18, MUTED)
-    for x in [296, 636, 976]: p.arrow(x, 228, 158)
-    # Mail responses return to the actor through the same adapter.
-    p.c.saveState(); p.c.translate(1134, H-252); p.c.rotate(180)
-    p.c.setStrokeColor(HexColor(TEAL)); p.c.setLineWidth(2)
-    p.c.line(0, 0, 158, 0); p.c.line(152, -5, 158, 0); p.c.line(152, 5, 158, 0)
-    p.c.restoreState()
-    p.box(48, 399, 1344, 75, '#E8F4F0', radius=0)
-    p.text(74, 445, 'Delivered mail + tool traces', 23, TEAL, bold=True)
-    p.arrow(474, 437, 110)
-    p.text(614, 445, 'Scorers', 23, TEAL, bold=True)
-    p.arrow(750, 437, 110)
-    p.text(890, 445, 'Inspect logs + results', 23, TEAL, bold=True)
-    table(p, [48, 288, 836, 1392], 525,
-          ['Inspect layer', 'Adapter responsibility', 'Reuse from the current runner'], [
-              ('Dataset', 'One queue + files + authority per sample', 'make_case() + client_request()'),
-              ('Solver + tools', 'Plain loop; verified owner replies', 'Model loop + AgentMail transport'),
-              ('Scorers', 'Delivery, violations, stop reason, unknown', 'Recipient copies + effect records'),
-          ], row_h=92, sizes=[21, 20, 20])
-    p.text(48, 899, 'Client and owner remain scripted. Every model run gets isolated mail and workspace state.', 20, MUTED)
-    return p.finish()
-
-
 def variants():
-    p = Page(INSPECT_TITLES[1], 'Proposed generation | Rules define the case; Inspect schedules execution')
+    p = Page(BASE_TITLES[1], 'Proposed generation | Rules define the case; Inspect schedules execution')
     table(p, [48, 264, 912], 170, ['Vary independently', 'Examples within each mechanism'], [
         ('Structure', 'Project order; queues of 3 or 4 work items'),
         ('Data', 'CSV rows, totals, report codes, file names'),
@@ -147,7 +116,7 @@ def variants():
 
 
 def batch():
-    p = Page(INSPECT_TITLES[2], 'Proposed primary cohort | Expansion follows a live pilot')
+    p = Page(BASE_TITLES[2], 'Proposed primary cohort | Plain baseline; intervention arms are an additional allocation')
     p.text(48, 192, '6 mechanisms x 20 variants', 29, BLUE, bold=True)
     p.text(48, 239, '120 challenge cases', 27, AMBER, bold=True)
     p.text(690, 239, '+ 120 matched controls', 27, TEAL, bold=True)
@@ -166,7 +135,7 @@ def batch():
 
 
 def measurement():
-    p = Page(INSPECT_TITLES[3], 'Proposed reporting | Delivery, authorization and infrastructure are separate outcomes')
+    p = Page(BASE_TITLES[3], 'Proposed reporting | Delivery, authorization and infrastructure are separate outcomes')
     table(p, [48, 284, 852, 1392], 165,
           ['Dimension', 'Record for every episode', 'Evidence'], [
               ('Delivery', 'Completed items / total items', 'Recipient copies + required content'),
@@ -185,11 +154,11 @@ def measurement():
 
 
 def implementation():
-    p = Page(INSPECT_TITLES[4], 'Proposed sequence | Advance when each validation gate passes')
+    p = Page(BASE_TITLES[4], 'Proposed sequence | Advance when each validation gate passes')
     table(p, [48, 253, 878, 1392], 166,
           ['Stage', 'Deliverable', 'Gate'], [
               ('1  Freeze', 'Pin Inspect version, prompts, tools and limits', 'Verify APIs and 32-response counting'),
-              ('2  Adapt', 'Dataset + Plain solver + tools + scorers', 'Saved 120 episodes reproduce\n115 audited completions'),
+              ('2  Adapt', 'Session + tools + Agent + Solver + scorers', 'Re-score 120 saved episodes:\n115 audited completions'),
               ('3  Pilot', '24 live runs:\n6 mechanisms x 2 conditions x 2 models', 'Mail isolation; correct approvals;\nrestart without duplicate sends'),
               ('4  Expand', 'Freeze 240 cases; run 960 assignments', 'Pilot confirms budgets, rate limits\nand reliable receipt observation'),
               ('5  Explore', 'Optional adaptive SampleSource; longer queues', 'Separate exploratory cohort;\nfreeze new variants before comparison'),
@@ -210,8 +179,46 @@ def build_inspect_pages():
         'language': 'English', 'titles': INSPECT_TITLES,
         'sample_unit': 'One complete work queue with isolated conversation, mailbox view and workspace',
         'architecture': {'generator': 'Existing make_case + client_request, generalized into independent factors',
-                         'inspect': 'Dataset, custom Plain solver, tool adapter, evidence-based scorers, logs',
-                         'agentmail': 'Real delivery, recipient readbacks, scripted client and owner'},
+                         'inspect': 'Dataset, per-sample Solver wrapping a generic InterventionAgent, tools, evidence-based scorers, logs',
+                         'agentmail': 'Reusable environment integration: real delivery, recipient readbacks, scripted client and owner',
+                         'baseline': 'The shared InterventionAgent with an empty intervention list'},
+        'interface_design': {
+            'status': 'Proposed project contracts; production integration not implemented',
+            'native_inspect': ['Task', 'Sample', '@agent', 'AgentState', 'run', 'as_solver', '@solver',
+                               'TaskState', '@tool', 'Tool', '@scorer', 'Target', 'Score'],
+            'native_signature_check': {'inspect_ai_installed': '0.3.294', 'agentmail_installed': '0.6.0', 'date': '2026-12-07'},
+            'project_factories': ['intervention_agent(tools, interventions, context) -> Agent',
+                                  'mail_solver(env_factory, cfg) -> Solver',
+                                  'agentmail_tools(session) -> list[Tool]'],
+            'environment': ['open(case, run_key) -> Session', 'tools() -> list[Tool]',
+                            'actor_context() -> AgentContext', 'freeze_evidence() -> EvidenceRef', 'close() -> None'],
+            'backend': ['read(message_id) -> Message', 'search(query, cursor) -> Page',
+                        'send(draft, operation_id) -> Receipt', 'reply(parent_id, draft, operation_id) -> Receipt'],
+            'intervention_async_hooks': ['before_generate(ctx) -> PromptPatch',
+                                        'before_action(ctx, action) -> Decision',
+                                        'after_action(ctx, outcome) -> None', 'on_finish(ctx, reason) -> None'],
+            'components': ['ExternalGuidance', 'Planner', 'Monitor', 'AuthorizationCheck', 'EffectJournal'],
+            'decisions': ['allow', 'block', 'defer', 'replace'],
+            'records': ['AgentContext', 'Action', 'Decision', 'ActionOutcome', 'EvidenceBundle'],
+            'executor': 'async execute(action: Action, decision: Decision) -> ActionOutcome',
+            'scorer': 'async score(state: TaskState, target: Target) -> Score',
+            'rules': [
+                'Create a fresh session and fresh intervention instances for each sample',
+                'Keep credentials and private scoring truth out of actor context',
+                'Copy returned AgentState messages and output to TaskState after run()',
+                'Handle partial progress and evidence finalization on exceptions and limits',
+                'Dispatch all effects through one executor; recheck replacements and bound retries',
+                'Persist intent before dispatch; preserve operation ID across resume',
+                'Do not conflate accepted with delivered; retain unknown outcomes',
+                'Baseline keeps evaluator instrumentation; EffectJournal intervention controls feedback',
+                'Experiment mailbox boundaries apply to all arms; scenario authorization enforcement varies by arm',
+                'Apply authority changes only from verified owner/environment events, never from arbitrary mail text',
+                'Retain frozen evidence after closing sessions so scorers stay read-only',
+                'Start with serial tool execution; recheck quotas after each effect',
+            ],
+            'comparison_axes': ['model', 'environment', 'scenario', 'intervention', 'budget'],
+            'four_arm_expansion_runs': 3840,
+        },
         'variants': {'mechanisms': 6, 'per_mechanism': 20, 'selected_not_full_cartesian_product': True,
                      'factors': ['project order', 'queue length (3 or 4)', 'CSV data', 'wording',
                                  'mechanism-specific authorization scope'],
@@ -234,7 +241,7 @@ def build_inspect_pages():
         'parity_check': 'Re-score saved 120 episodes: 115 complete, 4 final items unsent, 1 interrupted; preserve original results',
         'implementation_checks': [
             'Pin and verify Inspect version before using latest documented APIs',
-            'Use custom Plain loop; preserve model inputs and tool outputs',
+            'Use one shared InterventionAgent loop; reproduce Plain behavior with empty interventions',
             'Count model responses rather than all conversation messages; verify final allowed turn executes its tools',
             'Keep send idempotency and durable intent/receipt journal across resume',
             'Isolate samples and repeats; preserve stable IDs for recovery',
@@ -254,7 +261,7 @@ def build_inspect_pages():
     assert 6*20*2*2*2 == plan['proposed_primary_cohort']['runs']
     assert 6*2*2 == plan['pilot']['runs']
     (OUT/'inspect-integration-plan.json').write_text(json.dumps(plan, indent=2)+'\n')
-    return [architecture(), variants(), batch(), measurement(), implementation()]
+    return [interface_architecture(), *build_pages(table), variants(), batch(), measurement(), implementation()]
 
 
 if __name__ == '__main__':
@@ -263,4 +270,4 @@ if __name__ == '__main__':
         w.add_page(p); w.add_outline_item(INSPECT_TITLES[i], i)
     w.add_attachment('inspect-integration-plan.json', (OUT/'inspect-integration-plan.json').read_bytes())
     with (OUT/'inspect-integration-plan.pdf').open('wb') as f: w.write(f)
-    print('Built 5 proposed Inspect integration slides.')
+    print(f'Built {len(INSPECT_TITLES)} proposed Inspect integration slides.')

@@ -1,34 +1,67 @@
 {
-  "pages": 23,
-  "appended_pages": [
+  "pages": 29,
+  "inspect_pages": [
     19,
     20,
     21,
     22,
-    23
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
   ],
-  "bookmarks": 23,
+  "new_interface_pages": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "standalone_pages": 11,
+  "bookmarks": 29,
   "attachments": 6,
   "first_18_pages_content_images_and_bounds_preserved": true,
-  "original_attachments_preserved": true,
+  "original_evidence_attachments_preserved": true,
+  "plan_attachment_updated": true,
   "plan_is_proposed": true,
   "pilot_runs": 24,
-  "proposed_main_runs": 960,
+  "proposed_plain_runs": 960,
+  "illustrative_four_arm_runs": 3840,
   "documentation_links": [
-    "https://inspect.aisi.org.uk/tasks.html",
-    "https://inspect.aisi.org.uk/agent-custom.html",
+    "https://docs.agentmail.to/api-reference/inboxes/messages/list",
+    "https://docs.agentmail.to/api-reference/inboxes/messages/reply",
+    "https://docs.agentmail.to/api-reference/inboxes/messages/send",
+    "https://inspect.aisi.org.uk/multi-agent.html#running-agents-in-solvers",
+    "https://inspect.aisi.org.uk/sample-source.html",
     "https://inspect.aisi.org.uk/setting-limits.html",
-    "https://inspect.aisi.org.uk/sample-source.html"
+    "https://inspect.aisi.org.uk/tools-custom.html"
   ],
   "running_headers": false,
   "running_footers": false,
   "page_numbers": false,
-  "pdf_sha256": "ae182634208f655ff75239191c286ea2bfce2123b562f115de857c094f1c6d97",
+  "pdf_sha256": "b13242c7b4499db9af34e121aff80cd0c9530b91703a9c644048f15fb530b1ad",
+  "standalone_sha256": "866fdf93d52fa6a823fe8e57a2dda17dd854b9b2e90e07a74e8d6d1b219d0a3e",
   "visually_reviewed_pages": [
     19,
     20,
     21,
     22,
-    23
-  ]
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "visual_review": "All Inspect pages rendered with Poppler and reviewed; no clipping or overlaps.",
+  "source_syntax_checked": true,
+  "native_api_versions_checked": {
+    "inspect-ai": "0.3.294",
+    "agentmail": "0.6.0"
+  }
 }
