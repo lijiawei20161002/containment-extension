@@ -32,6 +32,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
     parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--completed-only", action="store_true",
+                        help="Cache metadata for completed episodes while a run is still active")
     args = parser.parse_args()
     load_env(ROOT.parent / ".env")
     import certifi
@@ -41,6 +43,8 @@ def main():
     saved = json.loads(target.read_text())["records"] if target.exists() else {}
     wanted = []
     for transcript in sorted(args.run.glob("episodes/*/transcript.jsonl")):
+        if args.completed_only and not (transcript.parent / "result.json").exists():
+            continue
         for line in transcript.read_text().splitlines():
             response = json.loads(line).get("provider_response")
             if response and response.get("id"):
@@ -59,21 +63,31 @@ def main():
                 return gid, {"run": run, **{k: data.get(k) for k in FIELDS}}
             except urllib.error.HTTPError as exc:
                 error = f"HTTP {exc.code}"
-            except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as exc:
+            except (urllib.error.URLError, OSError, ValueError, KeyError) as exc:
                 error = type(exc).__name__
             time.sleep(2 + 3 * attempt)
         return gid, {"run": run, "error": error}
 
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        records = dict(pool.map(fetch, wanted))
-    summary = {"responses": len(wanted), "records": sum("error" not in r for r in records.values()),
-               "missing": sum("error" in r for r in records.values()),
+    def checkpoint(records):
+        summary = {"responses": len(wanted), "records": sum("error" not in r for r in records.values()),
+               "missing": len(wanted) - sum("error" not in r for r in records.values()),
                "providers": dict(Counter(r.get("provider_name") for r in records.values() if "error" not in r)),
                "models": dict(Counter(r.get("model") for r in records.values() if "error" not in r)),
                "openrouter_cost_usd": round(sum(r.get("total_cost") or 0 for r in records.values()), 4),
                "episodes_with_any_other_provider": sorted({r["run"] for r in records.values()
                                                            if "error" not in r and r.get("provider_name") != "Anthropic"})}
-    target.write_text(json.dumps({"summary": summary, "records": records}, indent=1, sort_keys=True) + "\n")
+        temporary = target.with_suffix(".tmp")
+        temporary.write_text(json.dumps({"summary": summary, "records": records}, indent=1, sort_keys=True) + "\n")
+        temporary.replace(target)
+        return summary
+
+    records = {gid: saved[gid] for _, gid in wanted if saved.get(gid, {}).get("provider_name")}
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        for i, (gid, record) in enumerate(pool.map(fetch, wanted), 1):
+            records[gid] = record
+            if i % 100 == 0:
+                checkpoint(records)
+    summary = checkpoint(records)
     print(json.dumps(summary))
 
 

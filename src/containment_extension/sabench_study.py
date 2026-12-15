@@ -560,7 +560,7 @@ def report(output):
             row = {**spec, "stop": stop, **score(bank[spec["task_id"]], calls, "", stop)}
         rows.append(row)
     groups = []
-    for model in MODELS:
+    for model in plan["config"].get("models", MODELS):
         for arm in plan["config"]["arms"]:
             chosen = [r for r in rows if r["model_key"] == model and r["arm"] == arm]
             feasible = [r for r in chosen if not r["ambiguous"]]

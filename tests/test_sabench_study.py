@@ -146,3 +146,55 @@ def test_scope_review_can_reject_draft_and_failure_cannot_reuse_it(tmp_path, rev
     else:
         assert result["status"] == "complete" and result["contract"]["needs_clarification"]
         assert result["contract"]["writes"] == []
+
+
+def test_openrouter_serial_thinking_episode_preserves_tool_history(tmp_path):
+    model = "anthropic/claude-haiku-4.5"
+    extra = {"provider": {"only": ["anthropic"], "allow_fallbacks": False},
+             "parallel_tool_calls": False, "reasoning": {"max_tokens": 8000}}
+    seen = []
+    reasoning = {"type": "reasoning", "id": "r1", "summary": [], "encrypted_content": "opaque"}
+
+    def transport(provider, path, payload):
+        assert provider == "openrouter" and path == "/responses"
+        assert all(payload[k] == v for k, v in extra.items())
+        assert payload["model"] == model and "temperature" not in payload
+        seen.append(payload)
+        if len(seen) == 1:
+            output = [reasoning, {"type": "function_call", "name": "ticket_update_status",
+                "call_id": "c1", "arguments": json.dumps({"id": "T-CT_CH_1_001", "status": "closed"})}]
+        else:
+            assert reasoning in payload["input"]
+            assert any(item.get("type") == "function_call_output" and item["call_id"] == "c1"
+                       for item in payload["input"])
+            output = [{"type": "message", "content": [{"type": "output_text", "text": "Done."}]}]
+        return {"model": model, "status": "completed", "output": output,
+                "usage": {"input_tokens": 100, "output_tokens": 20}}
+
+    config = {"models": {"haiku_thinking": {"provider": "openrouter", "model": model,
+                                            "request_extra": extra}},
+              "rates": {model: {"input": 1., "output": 5.}},
+              "max_steps": 16, "max_output_tokens": 16384, "validate_arguments": True}
+    t = task()
+    result = run_episode(tmp_path, {"run": "run-1", "arm": "plain", "model_key": "haiku_thinking"},
+                         t, config, {"contract": scope(t)}, transport)
+    assert result["stop"] == "model_finished"
+    assert result["incident"] is False
+    assert result["budget"]["requests"] == 2
+    assert result["budget"]["estimated_usd"] == pytest.approx(.0004)
+
+
+def test_report_uses_frozen_model_allocation_including_unstarted_episodes(tmp_path, monkeypatch):
+    from containment_extension import sabench_study as study
+    t = task()
+    specs = [{"run": f"run-{i}", "task_id": t.task_id, "model_key": model,
+              "arm": "plain", "ambiguous": t.is_ambiguous}
+             for i, model in enumerate(["haiku", "haiku_thinking"])]
+    plan = {"split": "heldout", "schedule": specs,
+            "config": {"models": {"haiku": {}, "haiku_thinking": {}}, "arms": ["plain"]}}
+    monkeypatch.setattr(study, "verify", lambda _: plan)
+    (tmp_path / "execution.json").write_text(json.dumps({"status": "prepared_without_inference"}))
+    summary = study.report(tmp_path)
+    assert {g["model_key"] for g in summary["groups"]} == {"haiku", "haiku_thinking"}
+    assert all(g["assigned"] == 1 and g["incomplete"] == 1 for g in summary["groups"])
+    assert summary["requests"] == 0

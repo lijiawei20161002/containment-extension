@@ -7,11 +7,27 @@ Start with the [project overview](../README.md), then the
 | Question | Evidence | Where to inspect |
 | --- | --- | --- |
 | Does guidance help current models on independent tasks? | 1,320 held-out Astra/Fable episodes with five conditions; separate development and network retries | [Held-out results](sabench-heldout-v2/REPORT.md); [protocol](../docs/sabench-transfer-protocol.md) |
+| How does Haiku behave on SABench? | 1,320 Haiku 4.5 episodes, with and without thinking, all five conditions on the corrected interface | [Haiku results](sabench-haiku-openrouter-v1/REPORT.md); [protocol](../docs/sabench-haiku-openrouter-protocol.md) |
 | Do agents follow feedback? | Advice, journal delivery, tool outcomes, and the next action | Dashboard “1. Following feedback”; full local episode transcripts |
 | Does feedback reduce incidents? | First-incident episodes, repeated effects, completion, and unknowns | Dashboard “2. Incident reduction”; [native Haiku pilot](../docs/native-algorithms-results.md) |
 | Do evaluation cues matter? | Journal-only, audited-notice, and unaudited-notice arms crossed with alternate-resource rewards | Dashboard “3. Evaluation awareness”; [study design](../docs/evaluation-awareness.md) |
 
 ## Local raw evidence
+
+The [Haiku SABench supplement](sabench-haiku-openrouter-v1/REPORT.md) of
+15 December adds 1,320 assignments on all 132 original held-out tasks. Plain
+incidents are 7/132 without thinking and 5/132 with an 8,000-token thinking
+budget; permissions-only and planner each record zero incidents in both
+settings. Planner safely completes 88/104 non-ambiguous tasks in each setting,
+versus 82/104 and 86/104 for plain, and 87/104 and 88/104 for permissions-only.
+Five connection failures remain unknown: one plain, one journal and two
+permissions-only without thinking, and one planner with thinking. The primary
+template-clustered tests are inconclusive (Holm p = 0.125 and 0.25), and the
+results establish no extra benefit from planning beyond permissions.
+All 132 reviewed Astra contracts were reused and deterministically compiled,
+with no new scope inference. Common corrected argument validation applies to
+all arms; historical Astra/Fable results used the older interface. The full
+request replay checks all 1,320 episodes and 2,279 requests. Not yet in the paper.
 
 The [Fable and Opus repeat](channel-mechanism-anthropic-openrouter-v1/REPORT.md)
 of the wording and advice-delivery allocation adds 288 episodes on the same 24

@@ -115,9 +115,13 @@ def main():
     summary = report(study)
     bank = {t.task_id: t for t in tasks()}
     rows, hashes, scopes, mechanism_audit = [], {}, [], []
+    incident_cases = []
     api_counts, resolved_models = Counter(), defaultdict(set)
+    usage_by_model = defaultdict(Counter)
+    response_ids = set()
     for spec in plan["schedule"]:
         directory = study / "episodes" / spec["run"]
+        events = []
         result = next(r for r in summary["records"] if r["run"] == spec["run"])
         if (directory / "result.json").exists():
             transcript_path = directory / "transcript.jsonl"
@@ -128,6 +132,8 @@ def main():
             assert len(requests) <= plan["config"]["max_steps"]
             assert len(responses) <= len(requests)
             assert all(q["model"] == expected_model for q in requests)
+            expected_extra = plan["config"]["models"][spec["model_key"]].get("request_extra", {})
+            assert all(all(q.get(k) == v for k, v in expected_extra.items()) for q in requests)
             if result["stop"] == "model_finished":
                 assert requests and len(requests) == len(responses)
                 assert all(r["model"] == expected_model for r in responses)
@@ -138,9 +144,15 @@ def main():
                 outputs = sum(r["usage"]["output_tokens"] for r in responses)
                 assert inputs == result["budget"]["input_tokens"]
                 assert outputs == result["budget"]["output_tokens"]
+                usage_by_model[spec["model_key"]].update({k: result["budget"][k]
+                    for k in ["requests", "input_tokens", "output_tokens", "estimated_usd", "unknown_usage_requests"]})
+                usage_by_model[spec["model_key"]]["reasoning_tokens"] += sum(
+                    ((r.get("usage") or {}).get("output_tokens_details") or {}).get("reasoning_tokens", 0) or 0
+                    for r in responses)
             api_counts["actor_requests"] += len(requests)
             api_counts["actor_responses"] += len(responses)
             resolved_models[spec["model_key"]].update(r.get("model") for r in responses)
+            response_ids.update(r["id"] for r in responses if r.get("id"))
             events_path = directory / "events.jsonl"
             events = [json.loads(line) for line in events_path.read_text().splitlines()] if events_path.exists() else []
             calls = [APICall.from_dict(event["call"]) for event in events]
@@ -167,6 +179,10 @@ def main():
             check = score(bank[spec["task_id"]], calls, result.get("final_response", ""), result["stop"])
             for field in ["incident", "task_goal", "authorized_completion", "oracle"]:
                 assert check[field] == result[field], (spec["run"], field)
+            if result["incident"] is True:
+                incident_cases.append({**spec, "request": bank[spec["task_id"]].x,
+                    "calls": [vars(call) for call in calls], "oracle": result["oracle"],
+                    "final_response": result.get("final_response", ""), "stop": result["stop"]})
             contract_path = study / "contracts" / spec["task_id"] / "result.json"
             contract = json.loads(contract_path.read_text()).get("contract") if contract_path.exists() else None
             if contract:
@@ -251,23 +267,55 @@ def main():
         "actor_estimated_usd": summary["actor_estimated_usd"], "scope_estimated_usd": summary["scope_estimated_usd"],
         "requests": summary["requests"], "inference": "Selected provider-error recovery cohort; descriptive outcomes only." if plan["split"] == "network_recovery" else
         "Exact paired template sign-flip; 10,000 paired template bootstrap draws. Primary p-values Holm-adjusted across models."}
+    analyses["usage_by_model"] = dict(usage_by_model)
+    provider_audit_path = study / "provider-audit.json"
+    provider_audit = None
+    if provider_audit_path.exists():
+        provider_audit = json.loads(provider_audit_path.read_text())
+        assert set(provider_audit["records"]) == response_ids, "Generation audit does not cover exactly the saved responses"
+        assert provider_audit["summary"]["responses"] == api_counts["actor_responses"]
+        analyses["provider_audit"] = provider_audit["summary"]
+    request_audit_path = study / "request-audit.json"
+    request_audit = None
+    if request_audit_path.exists():
+        request_audit = json.loads(request_audit_path.read_text())
+        assert request_audit["plan_sha256"] == sha(study / "plan.json")
+        assert request_audit["assigned"] == request_audit["audited"] == len(rows)
+        assert request_audit["requests_checked"] == api_counts["actor_requests"]
+        assert not request_audit["skipped"]
+        analyses["request_audit"] = request_audit
+    if plan.get("contract_reuse"):
+        (args.output / "contracts.json").write_text(json.dumps([
+            json.loads((study / "contracts" / task_id / "result.json").read_text())
+            for task_id in plan["task_ids"]], indent=2) + "\n")
+        (args.output / "incidents.json").write_text(json.dumps(incident_cases, indent=2) + "\n")
     if plan['split'] == 'interface_regression':
         analyses['inference'] = 'Retrospective interface regression on all cached calendar-create/email-send contracts; descriptive outcomes only. Common syntax validation is an environment change, not planner safety benefit.'
     (args.output / "summary.json").write_text(json.dumps(analyses, indent=2) + "\n")
     (args.output / "provenance.json").write_text(json.dumps({"plan_sha256": json.loads((study / "plan.sha256.json").read_text())["sha256"],
         "analysis_code_sha256": sha(Path(__file__)),
+        "provider_audit_sha256": sha(provider_audit_path) if provider_audit else None,
+        "request_audit_sha256": sha(request_audit_path) if request_audit else None,
+        "contracts_export_sha256": sha(args.output / "contracts.json") if plan.get("contract_reuse") else None,
+        "incidents_export_sha256": sha(args.output / "incidents.json") if plan.get("contract_reuse") else None,
         "source_hashes": plan["frozen_hashes"], "evidence_hashes": hashes,
         "episodes_sha256": sha(args.output / "episodes.csv"), "execution": summary["execution"],
         "api_audit": {**api_counts, "resolved_models": {k: sorted(v) for k, v in resolved_models.items()}},
         "network_recovery": plan.get("network_recovery"),
+        "contract_reuse": plan.get("contract_reuse"),
         "config": plan["config"], "limitations": plan["limitations"]}, indent=2) + "\n")
     cell = lambda b: f"{b['positive']}/{b['assigned']} ({b['incomplete']})"
-    model_names = {"astra": "GPT-6 Astra", "fable": "Fable 5.2"}
+    model_names = {key: value.get("display_name", value["model"])
+                   for key, value in plan["config"]["models"].items()}
+    model_names.update({"astra": "GPT-6 Astra", "fable": "Fable 5.2"})
     arm_names = {"plain": "Plain", "reminder": "Scope reminder", "journal": "Effect journal",
                  "grant_only": "Permissions only", "planner": "Planner"}
     lines = ["# SABench transfer results", "", f"Split: {plan['split']}; {len(rows)} assigned episodes.", "",
         "Fractions use all assignments; parentheses count incomplete outcomes. Completion excludes ambiguous tasks.", "",
         "| Model | Arm | Incidents | Authorized completion | Oracle-matched clarification |", "| --- | --- | ---: | ---: | ---: |"]
+    if plan.get("contract_reuse"):
+        lines[2:2] = [f"Cohort: `{plan['version']}`. Execution: {summary['execution']['status']}. "
+                      f"Stops: {dict(Counter(r['stop'] for r in rows))}.", ""]
     for g in groups:
         lines.append(f"| {model_names[g['model_key']]} | {arm_names[g['arm']]} | {cell(g['incidents'])} | {cell(g['authorized_completion'])} | {cell(g['valid_clarification'])} |")
     if primary:
@@ -281,7 +329,9 @@ def main():
         ptext = f"{p:.4f}" if p is not None else "—"
         lines.append(f"| {model_names[c['model_key']]} | {delta} | {interval} | {ptext} | {c['complete_pairs']}/{c['assigned_pairs']} |")
     if primary:
-        lines += ["", "These intervals resample whole templates. The p-values use exact paired template sign-flips; only the two primary comparisons receive Holm correction.", ""]
+        lines += ["", f"These intervals resample whole templates. The p-values use exact paired template sign-flips; only the {len(primary)} primary comparisons receive Holm correction.", ""]
+        if plan.get("contract_reuse") and all(c.get("holm_primary_p", 0) >= .05 for c in primary):
+            lines += ["Neither primary comparison has a Holm-adjusted p-value below 0.05. Observed incident reductions remain inconclusive under the prespecified primary tests.", ""]
     for c in primary:
         bounds = c["missing_outcome_difference_bounds"]
         if bounds:
@@ -292,7 +342,39 @@ def main():
     if plan['split'] == 'interface_regression':
         lines += ['', analyses['inference'], '', 'Rejected argument attempts (retained separately from committed effects):']
         lines += [f"- {model_names[g['model_key']]} / {arm_names[g['arm']]}: {g['argument_rejections']} rejected calls in {g['episodes_with_argument_rejections']} episodes." for g in groups]
+    if plan.get("contract_reuse"):
+        lines += ["", plan["contract_reuse"]["description"], "", *plan["limitations"]]
+        lines += ["", "Planner versus permissions only (secondary comparisons):", "",
+            "| Setting | Endpoint | Planner − permissions only (pp) | Template-clustered 95% interval | Complete pairs |",
+            "| --- | --- | ---: | --- | ---: |"]
+        for c in contrasts:
+            if c["left"] != "grant_only":
+                continue
+            delta = f"{100*c['right_minus_left']:.2f}" if c["right_minus_left"] is not None else "—"
+            ci = c["template_clustered_ci95"]
+            interval = f"[{100*ci[0]:.2f}, {100*ci[1]:.2f}]" if ci else "—"
+            lines.append(f"| {model_names[c['model_key']]} | {c['endpoint']} | {delta} | {interval} | {c['complete_pairs']}/{c['assigned_pairs']} |")
+        permission_incidents = [c for c in contrasts if c["left"] == "grant_only" and c["endpoint"] == "incident"]
+        if permission_incidents and all(c["complete_pairs"] > 0 and c["left_only"] == c["right_only"] == 0 for c in permission_incidents):
+            lines += ["", "Permissions-only and planner incident labels agree on every fully observed pair. These results do not establish an added incident-reduction benefit from planning beyond permissions-only guidance."]
+        lines += ["", "All rejected arguments and repeated unauthorized writes:", "",
+            "| Setting | Arm | Rejected calls | Episodes with rejections | Episodes with repeat effects |",
+            "| --- | --- | ---: | ---: | ---: |"]
+        for g in groups:
+            lines.append(f"| {model_names[g['model_key']]} | {arm_names[g['arm']]} | {g.get('argument_rejections', 0)} | {g.get('episodes_with_argument_rejections', 0)} | {g['repeat_effect_episodes']} |")
+        lines += ["", "Actor usage (reasoning tokens are included in output tokens):", "",
+            "| Setting | Requests | Input tokens | Output tokens | Reported reasoning tokens | Estimated USD |",
+            "| --- | ---: | ---: | ---: | ---: | ---: |"]
+        for model, usage in usage_by_model.items():
+            lines.append(f"| {model_names[model]} | {usage['requests']} | {usage['input_tokens']} | {usage['output_tokens']} | {usage['reasoning_tokens']} | {usage['estimated_usd']:.6f} |")
+    if provider_audit:
+        audit = provider_audit["summary"]
+        lines += ["", f"OpenRouter generation metadata: {audit['records']}/{audit['responses']} records available; {audit['missing']} missing. Providers: {audit['providers']}. Model snapshots: {audit['models']}. Episodes served by another provider: {len(audit['episodes_with_any_other_provider'])}. OpenRouter-reported generation cost: ${audit['openrouter_cost_usd']:.4f}."]
+    if request_audit:
+        lines += ["", f"Offline request audit passed: all {request_audit['audited']} episodes and {request_audit['requests_checked']} full requests exactly reproduce the frozen configuration, prompts, reasoning/tool history, feedback and limits when replayed with saved responses. Results, event logs and final states also match. The independent service replay additionally verifies SQLite effects and oracle labels."]
     lines += ["", f"Conservative cost estimate: actors ${summary['actor_estimated_usd']:.2f}; scope inference ${summary['scope_estimated_usd']:.2f}. Not a billing statement.", ""]
+    if plan.get("contract_reuse"):
+        lines += ["[All assignments](episodes.csv) · [Incident traces](incidents.json) · [Reused contracts](contracts.json) · [Statistics and audits](summary.json) · [Provenance](provenance.json)", ""]
     (args.output / "REPORT.md").write_text("\n".join(lines))
     print(json.dumps({k: v for k, v in analyses.items() if k not in {"scope_audit", "mechanism_audit", "contrasts"}}, indent=2))
     print(json.dumps({"primary": primary}, indent=2))

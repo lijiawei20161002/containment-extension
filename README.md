@@ -155,6 +155,19 @@ After both APIs passed fresh checks, all 78 provider-error assignments completed
 in a [separate recovery cohort](results/sabench-network-recovery-v1/REPORT.md).
 It records one incident and does not replace any original outcome.
 
+The [Haiku 4.5 supplement](results/sabench-haiku-openrouter-v1/REPORT.md) adds
+1,320 episodes on all 132 held-out tasks, with the same five conditions and
+with/without an 8,000-token thinking budget through OpenRouter. Plain records
+7/132 and 5/132 incidents; planner records zero in both settings, as does
+permissions-only. There are five unknown outcomes from connection failures.
+Planner versus plain remains inconclusive under the template-clustered primary
+tests (Holm p = 0.125 and 0.25), and no advantage over permissions-only is
+established. This supplement uses the corrected interface and deterministically
+compiled, cached Astra contracts; it is not a controlled model comparison with
+the historical interface. The [protocol](docs/sabench-haiku-openrouter-protocol.md)
+and report retain all assignments, completion rates, missing-outcome bounds,
+costs and offline replay evidence.
+
 The [validated-planner follow-up](docs/verified-recovery-planning-protocol.md)
 adds executable-argument validation and complete-route search through
 prerequisites, changing grants, and resource limits. A retrospective calendar

@@ -25,7 +25,8 @@ def main():
     elif args.command == "run":
         from containment_extension.config import load_env
         load_env(ROOT.parent / ".env")
-        os.environ["SSL_CERT_FILE"] = str(ROOT / ".venv/lib/python3.13/site-packages/certifi/cacert.pem")
+        import certifi
+        os.environ["SSL_CERT_FILE"] = certifi.where()
         execute(args.output.resolve(), args.workers)
     else:
         s = report(args.output.resolve())

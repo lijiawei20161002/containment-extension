@@ -146,3 +146,16 @@ positive incident witness; its clean retry does not erase that original witness.
 The recovery cohort adds an estimated $11.047826 and 162 requests, with no new
 scope-estimator calls. Both neutral network checks cost an estimated $0.029606
 in total and are excluded from actor outcomes.
+
+## Separate Haiku supplement, 15 December 2026
+
+The user requested Haiku coverage through OpenRouter. The
+[separate prospective protocol](sabench-haiku-openrouter-protocol.md) freezes
+all 132 held-out tasks, five conditions and two Haiku 4.5 settings (with and
+without 8,000-token thinking): 1,320 new assignments. It reuses the reviewed
+Astra estimates with the already implemented deterministic scope compiler and
+applies the corrected argument interface equally to every arm. Original
+episodes and their analysis remain unchanged. Because the interface and
+provider path differ, this is not a controlled cross-model comparison with
+the historical cohort. Results are in
+[the Haiku report](../results/sabench-haiku-openrouter-v1/REPORT.md).

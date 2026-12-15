@@ -36,6 +36,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--budget-usd", type=float, default=1.)
+    parser.add_argument("--serial-tool-calls", action="store_true",
+                        help="Check the production route with parallel_tool_calls=false")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     load_env(ROOT.parent / ".env")
@@ -44,6 +46,7 @@ def main():
     budget = StudyBudget(max_requests=3 * len(SETTINGS), max_estimated_usd=args.budget_usd, rates=RATES)
     rows = []
     for key, extra in SETTINGS.items():
+        extra = {**extra, **({"parallel_tool_calls": False} if args.serial_tool_calls else {})}
         row = {"setting": key, "requested_model": MODEL, "request_extra": extra, "responses": [],
                "purpose": "Neutral tool protocol check; excluded from behavioral analysis", "passed": False}
         def transport(provider, path, payload, row=row):
