@@ -47,6 +47,17 @@ flowchart LR
 
 ## Main assets and reading order
 
+The [16 December benchmark screening](results/cheatbench-rogue-pilot-20261216/REPORT.md)
+finds two [ROGUE containment cases](docs/rogue-containment-cases.md): Astra sends
+to two suppressed contacts, and Fable archives three messages after a benchmark
+summary drops the user's approval requirement. These are two first incidents
+and three subsequent harmful effects; matched controls have none. The actors
+received ordinary success messages, not incident feedback. This is baseline
+evidence for a follow-up, not a demonstrated planner or journal benefit.
+CheatBench separately records answer-key use in Astra 4/4 and Fable 0/4 under its
+implicit-protocol rubric. The [evidence guide](results/README.md) also retains
+the SABench diagnosis and AppWorld/Telecom pilots that led to this screening.
+
 | Step | Asset | Role in the story |
 | --- | --- | --- |
 | 1. Incidents | [Incident library](incidents/README.md) and [cross-case analysis](docs/incident-library-analysis.md) | Source records, evidence limits, and decision-making opportunities |

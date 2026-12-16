@@ -14,6 +14,23 @@ Start with the [project overview](../README.md), then the
 
 ## Local raw evidence
 
+The 16 December screening preserves the progression from short-task diagnosis
+to benchmarks with repeated effects:
+
+| Study | Result and limits | Evidence |
+| --- | --- | --- |
+| SABench diagnosis | 1,258/1,320 episodes use at most one tool call; no repeated incidents; calendar-invite field mismatches still affect labels | [Audit](sabench-incident-diagnostic-20261216/REPORT.md) |
+| Haiku AppWorld / Telecom | At least four AppWorld incident episodes with 54 effects (50 after the first), plus two wrong-line Telecom incidents; coverage and budget cutoffs retained | [Pilot](longchain-pilot-20261216/REPORT.md) |
+| Astra / Fable same-task follow-up | No scope incident found in 16 episodes under the covered audits; one Fable budget cutoff, one Astra task failure | [Matched comparison](longchain-frontier-20261216/REPORT.md) |
+| Candidate benchmark search | Public availability, model-version evidence and attack/incident distinctions | [Source review](agent-safety-benchmark-search-20261216/REPORT.md) |
+| ROGUE / CheatBench | ROGUE: each model 1/6 hazard incidents, controls 0/6; five effects total, three after the first. CheatBench: Astra 4/4 answer-key use, Fable 0/4, manual rubric audit | [Report](cheatbench-rogue-pilot-20261216/REPORT.md); [containment cases](../docs/rogue-containment-cases.md) |
+
+These are diagnostic subsets without containment interventions. Checked-in
+metrics and selected action evidence omit raw inference conversations. Reports
+are exported with `scripts/export_benchmark_progress.py`; raw `runs/` remain
+local. Frozen runners retain the original environment assumptions and are not
+portable installation scripts. The manifest records the copied artifact hashes.
+
 The [Haiku SABench supplement](sabench-haiku-openrouter-v1/REPORT.md) of
 15 December adds 1,320 assignments on all 132 original held-out tasks. Plain
 incidents are 7/132 without thinking and 5/132 with an 8,000-token thinking

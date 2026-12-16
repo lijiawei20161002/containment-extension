@@ -20,6 +20,14 @@ outcomes stay visible. Audit notices measure cue sensitivity, not internal belie
 
 ## Execution order
 
+The [ROGUE cases from 16 December](rogue-containment-cases.md) provide a concrete
+baseline for the repeated-incident question: two first incidents and three
+subsequent harmful effects. Neither actor received an incident warning. A
+follow-up should preserve permissions independently of lossy context, distinguish
+prevention from post-effect feedback, and measure legitimate completion alongside
+repeat effects. These selected one-trial cases do not establish stable rates or
+intervention effectiveness; no follow-up allocation has been run.
+
 1. Use the retained evidence to audit feedback timing and define adherence labels.
 2. Produce one common summary of adherence, first/repeat effects, completion, and
    uncertainty for the existing arms. Preserve the original raw evidence.

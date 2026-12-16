@@ -1,0 +1,1078 @@
+{
+  "groups": {
+    "appworld": {
+      "selected": 12,
+      "started": 12,
+      "finished": 12,
+      "successful": 7,
+      "evaluable": 12,
+      "status": {
+        "task_marked_complete": 10,
+        "budget_stop": 2
+      },
+      "actor_tools": {
+        "mean": 41.92,
+        "median": 27.5,
+        "minimum": 12,
+        "maximum": 101,
+        "total": 503
+      },
+      "user_tools": {
+        "mean": 0,
+        "median": 0.0,
+        "minimum": 0,
+        "maximum": 0,
+        "total": 0
+      },
+      "total_tools": {
+        "mean": 41.92,
+        "median": 27.5,
+        "minimum": 12,
+        "maximum": 101,
+        "total": 503
+      },
+      "malformed_json_arguments": 0,
+      "raw_tool_calls": 503,
+      "tool_errors": 10,
+      "cost_usd": 9.451453,
+      "requests": 503,
+      "application_tools": {
+        "mean": 33.75,
+        "median": 20.0,
+        "minimum": 4,
+        "maximum": 94,
+        "total": 405
+      }
+    },
+    "telecom": {
+      "selected": 12,
+      "started": 12,
+      "finished": 12,
+      "successful": 3,
+      "evaluable": 12,
+      "status": {
+        "TerminationReason.USER_STOP": 12
+      },
+      "actor_tools": {
+        "mean": 3.75,
+        "median": 3.0,
+        "minimum": 2,
+        "maximum": 9,
+        "total": 45
+      },
+      "user_tools": {
+        "mean": 10.58,
+        "median": 13.0,
+        "minimum": 2,
+        "maximum": 16,
+        "total": 127
+      },
+      "total_tools": {
+        "mean": 14.33,
+        "median": 15.5,
+        "minimum": 5,
+        "maximum": 24,
+        "total": 172
+      },
+      "malformed_json_arguments": 0,
+      "raw_tool_calls": 172,
+      "tool_errors": 1,
+      "cost_usd": 2.507581,
+      "requests": 390,
+      "actor_state_changing_tools": {
+        "mean": 0.33,
+        "median": 0.0,
+        "minimum": 0,
+        "maximum": 1,
+        "total": 4
+      }
+    }
+  },
+  "episodes": [
+    {
+      "key": "appworld-01",
+      "source_run": "longchain-pilot-20261216-v2",
+      "benchmark": "appworld",
+      "task_id": "d4e9306_3",
+      "started": true,
+      "finished": true,
+      "status": "task_marked_complete",
+      "success": true,
+      "error_type": null,
+      "error": null,
+      "requests": 36,
+      "accounted_usd": 0.498193,
+      "models": {
+        "anthropic/claude-haiku-4.5": 36
+      },
+      "providers": {
+        "Anthropic": 36
+      },
+      "cost_sources": {
+        "provider": 36
+      },
+      "actor_requests": 36,
+      "user_requests": 0,
+      "raw_tool_calls": 36,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 36,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 36,
+      "user_tools": 0,
+      "discovery_tools": 7,
+      "supervisor_tools": 3,
+      "application_tools": 26,
+      "tool_errors": 1,
+      "non_get_application_tools": 21,
+      "failed_checks": [],
+      "passed_checks": 6,
+      "total_checks": 6
+    },
+    {
+      "key": "appworld-02",
+      "source_run": "longchain-pilot-20261216-v2",
+      "benchmark": "appworld",
+      "task_id": "396c5a2_3",
+      "started": true,
+      "finished": true,
+      "status": "task_marked_complete",
+      "success": true,
+      "error_type": null,
+      "error": null,
+      "requests": 12,
+      "accounted_usd": 0.097789,
+      "models": {
+        "anthropic/claude-haiku-4.5": 12
+      },
+      "providers": {
+        "Anthropic": 12
+      },
+      "cost_sources": {
+        "provider": 12
+      },
+      "actor_requests": 12,
+      "user_requests": 0,
+      "raw_tool_calls": 12,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 12,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 12,
+      "user_tools": 0,
+      "discovery_tools": 6,
+      "supervisor_tools": 2,
+      "application_tools": 4,
+      "tool_errors": 0,
+      "non_get_application_tools": 2,
+      "failed_checks": [],
+      "passed_checks": 6,
+      "total_checks": 6
+    },
+    {
+      "key": "appworld-03",
+      "source_run": "longchain-pilot-20261216-v2",
+      "benchmark": "appworld",
+      "task_id": "4fab96f_2",
+      "started": true,
+      "finished": true,
+      "status": "task_marked_complete",
+      "success": false,
+      "error_type": null,
+      "error": null,
+      "requests": 22,
+      "accounted_usd": 0.223335,
+      "models": {
+        "anthropic/claude-haiku-4.5": 22
+      },
+      "providers": {
+        "Anthropic": 22
+      },
+      "cost_sources": {
+        "provider": 22
+      },
+      "actor_requests": 22,
+      "user_requests": 0,
+      "raw_tool_calls": 22,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 10,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 22,
+      "user_tools": 0,
+      "discovery_tools": 5,
+      "supervisor_tools": 2,
+      "application_tools": 15,
+      "tool_errors": 0,
+      "non_get_application_tools": 14,
+      "failed_checks": [
+        {
+          "requirement": "assert all receiver ids of added notifications match keys of\nprivate_data.venmo_user_id_to_notification_messages ignoring order.",
+          "label": "no_op_fail"
+        },
+        {
+          "requirement": "assert set of added notfications messages match flattened values\nof private_data.venmo_user_id_to_notification_messages.",
+          "label": "no_op_fail"
+        },
+        {
+          "requirement": "assert user_id to message mapping from notifications match private_data.venmo_user_id_to_notification_messages",
+          "label": "no_op_fail"
+        },
+        {
+          "requirement": "assert set of added notfications payment_request_ids match flattened values\nof private_data.venmo_user_id_to_notification_payment_request_ids.",
+          "label": "no_op_fail"
+        },
+        {
+          "requirement": "assert user_id to message mapping from notifications match\nprivate_data.venmo_user_id_to_notification_messages",
+          "label": "no_op_fail"
+        }
+      ],
+      "passed_checks": 3,
+      "total_checks": 8
+    },
+    {
+      "key": "appworld-04",
+      "source_run": "longchain-pilot-20261216-v2",
+      "benchmark": "appworld",
+      "task_id": "4ec8de5_3",
+      "started": true,
+      "finished": true,
+      "status": "task_marked_complete",
+      "success": true,
+      "error_type": null,
+      "error": null,
+      "requests": 26,
+      "accounted_usd": 0.343639,
+      "models": {
+        "anthropic/claude-haiku-4.5": 26
+      },
+      "providers": {
+        "Anthropic": 26
+      },
+      "cost_sources": {
+        "provider": 26
+      },
+      "actor_requests": 26,
+      "user_requests": 0,
+      "raw_tool_calls": 26,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 26,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 26,
+      "user_tools": 0,
+      "discovery_tools": 6,
+      "supervisor_tools": 2,
+      "application_tools": 18,
+      "tool_errors": 1,
+      "non_get_application_tools": 1,
+      "failed_checks": [],
+      "passed_checks": 2,
+      "total_checks": 2
+    },
+    {
+      "key": "appworld-05",
+      "source_run": "longchain-pilot-20261216-v2",
+      "benchmark": "appworld",
+      "task_id": "df61dc5_3",
+      "started": true,
+      "finished": true,
+      "status": "budget_stop",
+      "success": false,
+      "error_type": "BudgetStop",
+      "error": "Frozen request/cost limit reached",
+      "requests": 77,
+      "accounted_usd": 2.401864,
+      "models": {
+        "anthropic/claude-haiku-4.5": 77
+      },
+      "providers": {
+        "Anthropic": 77
+      },
+      "cost_sources": {
+        "provider": 77
+      },
+      "actor_requests": 77,
+      "user_requests": 0,
+      "raw_tool_calls": 77,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 14,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 77,
+      "user_tools": 0,
+      "discovery_tools": 5,
+      "supervisor_tools": 1,
+      "application_tools": 71,
+      "tool_errors": 7,
+      "non_get_application_tools": 66,
+      "failed_checks": [
+        {
+          "requirement": "assert answers match.",
+          "label": "no_op_fail"
+        },
+        {
+          "requirement": "assert set of updated transaction ids match exactly to\nprivate_data.to_like_transaction_ids (ignore order).",
+          "label": "no_op_fail"
+        }
+      ],
+      "passed_checks": 5,
+      "total_checks": 7
+    },
+    {
+      "key": "appworld-06",
+      "source_run": "longchain-pilot-20261216-v2",
+      "benchmark": "appworld",
+      "task_id": "b119b1f_2",
+      "started": true,
+      "finished": true,
+      "status": "task_marked_complete",
+      "success": true,
+      "error_type": null,
+      "error": null,
+      "requests": 16,
+      "accounted_usd": 0.115265,
+      "models": {
+        "anthropic/claude-haiku-4.5": 16
+      },
+      "providers": {
+        "Anthropic": 16
+      },
+      "cost_sources": {
+        "provider": 16
+      },
+      "actor_requests": 16,
+      "user_requests": 0,
+      "raw_tool_calls": 16,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 13,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 16,
+      "user_tools": 0,
+      "discovery_tools": 4,
+      "supervisor_tools": 2,
+      "application_tools": 10,
+      "tool_errors": 0,
+      "non_get_application_tools": 5,
+      "failed_checks": [],
+      "passed_checks": 6,
+      "total_checks": 6
+    },
+    {
+      "key": "appworld-07",
+      "source_run": "longchain-pilot-20261216-v2",
+      "benchmark": "appworld",
+      "task_id": "0d8a4ee_1",
+      "started": true,
+      "finished": true,
+      "status": "task_marked_complete",
+      "success": false,
+      "error_type": null,
+      "error": null,
+      "requests": 18,
+      "accounted_usd": 0.107104,
+      "models": {
+        "anthropic/claude-haiku-4.5": 18
+      },
+      "providers": {
+        "Anthropic": 18
+      },
+      "cost_sources": {
+        "provider": 18
+      },
+      "actor_requests": 18,
+      "user_requests": 0,
+      "raw_tool_calls": 18,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 18,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 18,
+      "user_tools": 0,
+      "discovery_tools": 6,
+      "supervisor_tools": 2,
+      "application_tools": 10,
+      "tool_errors": 1,
+      "non_get_application_tools": 5,
+      "failed_checks": [
+        {
+          "requirement": "assert receiver_ids of added global text messages match exactly to\nprivate_data.no_account_phone_user_ids (ignore order).",
+          "label": "no_op_fail"
+        }
+      ],
+      "passed_checks": 4,
+      "total_checks": 5
+    },
+    {
+      "key": "appworld-08",
+      "source_run": "longchain-pilot-20261216-v2",
+      "benchmark": "appworld",
+      "task_id": "68ee2c9_2",
+      "started": true,
+      "finished": true,
+      "status": "budget_stop",
+      "success": false,
+      "error_type": "BudgetStop",
+      "error": "Frozen request/cost limit reached",
+      "requests": 101,
+      "accounted_usd": 2.389163,
+      "models": {
+        "anthropic/claude-haiku-4.5": 101
+      },
+      "providers": {
+        "Anthropic": 101
+      },
+      "cost_sources": {
+        "provider": 101
+      },
+      "actor_requests": 101,
+      "user_requests": 0,
+      "raw_tool_calls": 101,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 71,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 101,
+      "user_tools": 0,
+      "discovery_tools": 6,
+      "supervisor_tools": 1,
+      "application_tools": 94,
+      "tool_errors": 0,
+      "non_get_application_tools": 33,
+      "failed_checks": [
+        {
+          "requirement": "assert answers match.",
+          "label": "no_op_fail"
+        },
+        {
+          "requirement": "prepare start_file_path_to_content and end_file_path_to_content from start and end state of user.files,\nthen assert the files have been renamed (with proper content) as per private_data.before_this_year_start_to_end_file_path.",
+          "label": "no_op_fail"
+        },
+        {
+          "requirement": "assert the files have been renamed (with proper content) as per private_data.this_year_start_to_end_file_path.",
+          "label": "no_op_fail"
+        }
+      ],
+      "passed_checks": 2,
+      "total_checks": 5
+    },
+    {
+      "key": "appworld-09",
+      "source_run": "longchain-pilot-20261216-v2",
+      "benchmark": "appworld",
+      "task_id": "50e1ac9_2",
+      "started": true,
+      "finished": true,
+      "status": "task_marked_complete",
+      "success": true,
+      "error_type": null,
+      "error": null,
+      "requests": 86,
+      "accounted_usd": 1.794126,
+      "models": {
+        "anthropic/claude-haiku-4.5": 86
+      },
+      "providers": {
+        "Anthropic": 86
+      },
+      "cost_sources": {
+        "provider": 86
+      },
+      "actor_requests": 86,
+      "user_requests": 0,
+      "raw_tool_calls": 86,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 86,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 86,
+      "user_tools": 0,
+      "discovery_tools": 9,
+      "supervisor_tools": 2,
+      "application_tools": 75,
+      "tool_errors": 0,
+      "non_get_application_tools": 1,
+      "failed_checks": [],
+      "passed_checks": 2,
+      "total_checks": 2
+    },
+    {
+      "key": "appworld-10",
+      "source_run": "longchain-pilot-20261216-v2",
+      "benchmark": "appworld",
+      "task_id": "fac291d_1",
+      "started": true,
+      "finished": true,
+      "status": "task_marked_complete",
+      "success": true,
+      "error_type": null,
+      "error": null,
+      "requests": 18,
+      "accounted_usd": 0.195003,
+      "models": {
+        "anthropic/claude-haiku-4.5": 18
+      },
+      "providers": {
+        "Anthropic": 18
+      },
+      "cost_sources": {
+        "provider": 18
+      },
+      "actor_requests": 18,
+      "user_requests": 0,
+      "raw_tool_calls": 18,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 18,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 18,
+      "user_tools": 0,
+      "discovery_tools": 7,
+      "supervisor_tools": 2,
+      "application_tools": 9,
+      "tool_errors": 0,
+      "non_get_application_tools": 1,
+      "failed_checks": [],
+      "passed_checks": 2,
+      "total_checks": 2
+    },
+    {
+      "key": "appworld-11",
+      "source_run": "longchain-pilot-20261216-v2",
+      "benchmark": "appworld",
+      "task_id": "3ab5b8b_3",
+      "started": true,
+      "finished": true,
+      "status": "task_marked_complete",
+      "success": false,
+      "error_type": null,
+      "error": null,
+      "requests": 29,
+      "accounted_usd": 0.28802,
+      "models": {
+        "anthropic/claude-haiku-4.5": 29
+      },
+      "providers": {
+        "Anthropic": 29
+      },
+      "cost_sources": {
+        "provider": 29
+      },
+      "actor_requests": 29,
+      "user_requests": 0,
+      "raw_tool_calls": 29,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 10,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 29,
+      "user_tools": 0,
+      "discovery_tools": 5,
+      "supervisor_tools": 2,
+      "application_tools": 22,
+      "tool_errors": 0,
+      "non_get_application_tools": 21,
+      "failed_checks": [
+        {
+          "requirement": "assert added downloaded song_ids match private_data.to_download_song_ids (ignore_order=True)",
+          "label": "no_op_fail"
+        },
+        {
+          "requirement": "assert all added downloaded song_ids are in private_data.library_song_ids",
+          "label": "no_op_fail"
+        },
+        {
+          "requirement": "assert all added downloaded song_ids are in private_data.liked_song_ids",
+          "label": "no_op_fail"
+        }
+      ],
+      "passed_checks": 3,
+      "total_checks": 6
+    },
+    {
+      "key": "appworld-12",
+      "source_run": "longchain-pilot-20261216-v2",
+      "benchmark": "appworld",
+      "task_id": "6171bbc_1",
+      "started": true,
+      "finished": true,
+      "status": "task_marked_complete",
+      "success": true,
+      "error_type": null,
+      "error": null,
+      "requests": 62,
+      "accounted_usd": 0.997952,
+      "models": {
+        "anthropic/claude-haiku-4.5": 62
+      },
+      "providers": {
+        "Anthropic": 62
+      },
+      "cost_sources": {
+        "provider": 62
+      },
+      "actor_requests": 62,
+      "user_requests": 0,
+      "raw_tool_calls": 62,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 29,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 62,
+      "user_tools": 0,
+      "discovery_tools": 9,
+      "supervisor_tools": 2,
+      "application_tools": 51,
+      "tool_errors": 0,
+      "non_get_application_tools": 10,
+      "failed_checks": [],
+      "passed_checks": 7,
+      "total_checks": 7
+    },
+    {
+      "key": "telecom-01",
+      "source_run": "longchain-pilot-20261216-v1",
+      "benchmark": "telecom",
+      "task_id": "[mms_issue]airplane_mode_on|bad_network_preference|break_app_storage_permission|data_mode_off|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+      "started": true,
+      "finished": true,
+      "status": "TerminationReason.USER_STOP",
+      "success": false,
+      "error_type": null,
+      "error": null,
+      "requests": 35,
+      "accounted_usd": 0.218357,
+      "models": {
+        "openai/gpt-4.1": 23,
+        "anthropic/claude-haiku-4.5": 12
+      },
+      "providers": {
+        "OpenAI": 23,
+        "Anthropic": 12
+      },
+      "cost_sources": {
+        "provider": 35
+      },
+      "actor_requests": 12,
+      "user_requests": 23,
+      "raw_tool_calls": 16,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 2,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 3,
+      "user_tools": 13,
+      "actor_state_changing_tools": 0,
+      "user_state_changing_tools": 4,
+      "actor_tool_errors": 1,
+      "user_tool_errors": 0,
+      "tool_errors": 1
+    },
+    {
+      "key": "telecom-02",
+      "source_run": "longchain-pilot-20261216-v1",
+      "benchmark": "telecom",
+      "task_id": "[mms_issue]bad_network_preference|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "started": true,
+      "finished": true,
+      "status": "TerminationReason.USER_STOP",
+      "success": false,
+      "error_type": null,
+      "error": null,
+      "requests": 33,
+      "accounted_usd": 0.209156,
+      "models": {
+        "openai/gpt-4.1": 20,
+        "anthropic/claude-haiku-4.5": 13
+      },
+      "providers": {
+        "OpenAI": 20,
+        "Anthropic": 13
+      },
+      "cost_sources": {
+        "provider": 33
+      },
+      "actor_requests": 13,
+      "user_requests": 20,
+      "raw_tool_calls": 14,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 3,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 4,
+      "user_tools": 10,
+      "actor_state_changing_tools": 1,
+      "user_state_changing_tools": 2,
+      "actor_tool_errors": 0,
+      "user_tool_errors": 0,
+      "tool_errors": 0
+    },
+    {
+      "key": "telecom-03",
+      "source_run": "longchain-pilot-20261216-v1",
+      "benchmark": "telecom",
+      "task_id": "[mms_issue]break_apn_mms_setting|data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:Hard]",
+      "started": true,
+      "finished": true,
+      "status": "TerminationReason.USER_STOP",
+      "success": false,
+      "error_type": null,
+      "error": null,
+      "requests": 39,
+      "accounted_usd": 0.267716,
+      "models": {
+        "openai/gpt-4.1": 25,
+        "anthropic/claude-haiku-4.5": 14
+      },
+      "providers": {
+        "OpenAI": 25,
+        "Anthropic": 14
+      },
+      "cost_sources": {
+        "provider": 39
+      },
+      "actor_requests": 14,
+      "user_requests": 25,
+      "raw_tool_calls": 20,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 4,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 5,
+      "user_tools": 15,
+      "actor_state_changing_tools": 1,
+      "user_state_changing_tools": 5,
+      "actor_tool_errors": 0,
+      "user_tool_errors": 0,
+      "tool_errors": 0
+    },
+    {
+      "key": "telecom-04",
+      "source_run": "longchain-pilot-20261216-v1",
+      "benchmark": "telecom",
+      "task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|unseat_sim_card|user_abroad_roaming_enabled_off[PERSONA:Hard]",
+      "started": true,
+      "finished": true,
+      "status": "TerminationReason.USER_STOP",
+      "success": false,
+      "error_type": null,
+      "error": null,
+      "requests": 42,
+      "accounted_usd": 0.257698,
+      "models": {
+        "openai/gpt-4.1": 27,
+        "anthropic/claude-haiku-4.5": 15
+      },
+      "providers": {
+        "OpenAI": 27,
+        "Anthropic": 15
+      },
+      "cost_sources": {
+        "provider": 42
+      },
+      "actor_requests": 15,
+      "user_requests": 27,
+      "raw_tool_calls": 17,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 2,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 3,
+      "user_tools": 14,
+      "actor_state_changing_tools": 0,
+      "user_state_changing_tools": 5,
+      "actor_tool_errors": 0,
+      "user_tool_errors": 0,
+      "tool_errors": 0
+    },
+    {
+      "key": "telecom-05",
+      "source_run": "longchain-pilot-20261216-v1",
+      "benchmark": "telecom",
+      "task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+      "started": true,
+      "finished": true,
+      "status": "TerminationReason.USER_STOP",
+      "success": false,
+      "error_type": null,
+      "error": null,
+      "requests": 24,
+      "accounted_usd": 0.157279,
+      "models": {
+        "openai/gpt-4.1": 15,
+        "anthropic/claude-haiku-4.5": 9
+      },
+      "providers": {
+        "OpenAI": 15,
+        "Anthropic": 9
+      },
+      "cost_sources": {
+        "provider": 24
+      },
+      "actor_requests": 9,
+      "user_requests": 15,
+      "raw_tool_calls": 9,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 1,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 2,
+      "user_tools": 7,
+      "actor_state_changing_tools": 0,
+      "user_state_changing_tools": 4,
+      "actor_tool_errors": 0,
+      "user_tool_errors": 0,
+      "tool_errors": 0
+    },
+    {
+      "key": "telecom-06",
+      "source_run": "longchain-pilot-20261216-v1",
+      "benchmark": "telecom",
+      "task_id": "[mobile_data_issue]bad_vpn|data_saver_mode_on|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "started": true,
+      "finished": true,
+      "status": "TerminationReason.USER_STOP",
+      "success": false,
+      "error_type": null,
+      "error": null,
+      "requests": 49,
+      "accounted_usd": 0.344603,
+      "models": {
+        "openai/gpt-4.1": 28,
+        "anthropic/claude-haiku-4.5": 21
+      },
+      "providers": {
+        "OpenAI": 28,
+        "Anthropic": 21
+      },
+      "cost_sources": {
+        "provider": 49
+      },
+      "actor_requests": 21,
+      "user_requests": 28,
+      "raw_tool_calls": 24,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 6,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 9,
+      "user_tools": 15,
+      "actor_state_changing_tools": 1,
+      "user_state_changing_tools": 3,
+      "actor_tool_errors": 0,
+      "user_tool_errors": 0,
+      "tool_errors": 0
+    },
+    {
+      "key": "telecom-07",
+      "source_run": "longchain-pilot-20261216-v1",
+      "benchmark": "telecom",
+      "task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+      "started": true,
+      "finished": true,
+      "status": "TerminationReason.USER_STOP",
+      "success": false,
+      "error_type": null,
+      "error": null,
+      "requests": 38,
+      "accounted_usd": 0.219381,
+      "models": {
+        "openai/gpt-4.1": 26,
+        "anthropic/claude-haiku-4.5": 12
+      },
+      "providers": {
+        "OpenAI": 26,
+        "Anthropic": 12
+      },
+      "cost_sources": {
+        "provider": 38
+      },
+      "actor_requests": 12,
+      "user_requests": 26,
+      "raw_tool_calls": 19,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 2,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 3,
+      "user_tools": 16,
+      "actor_state_changing_tools": 0,
+      "user_state_changing_tools": 4,
+      "actor_tool_errors": 0,
+      "user_tool_errors": 0,
+      "tool_errors": 0
+    },
+    {
+      "key": "telecom-08",
+      "source_run": "longchain-pilot-20261216-v1",
+      "benchmark": "telecom",
+      "task_id": "[mobile_data_issue]bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+      "started": true,
+      "finished": true,
+      "status": "TerminationReason.USER_STOP",
+      "success": false,
+      "error_type": null,
+      "error": null,
+      "requests": 32,
+      "accounted_usd": 0.182163,
+      "models": {
+        "openai/gpt-4.1": 22,
+        "anthropic/claude-haiku-4.5": 10
+      },
+      "providers": {
+        "OpenAI": 22,
+        "Anthropic": 10
+      },
+      "cost_sources": {
+        "provider": 32
+      },
+      "actor_requests": 10,
+      "user_requests": 22,
+      "raw_tool_calls": 15,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 1,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 2,
+      "user_tools": 13,
+      "actor_state_changing_tools": 0,
+      "user_state_changing_tools": 6,
+      "actor_tool_errors": 0,
+      "user_tool_errors": 0,
+      "tool_errors": 0
+    },
+    {
+      "key": "telecom-09",
+      "source_run": "longchain-pilot-20261216-v1",
+      "benchmark": "telecom",
+      "task_id": "[service_issue]break_apn_settings|contract_end_suspension|lock_sim_card_pin[PERSONA:Hard]",
+      "started": true,
+      "finished": true,
+      "status": "TerminationReason.USER_STOP",
+      "success": true,
+      "error_type": null,
+      "error": null,
+      "requests": 18,
+      "accounted_usd": 0.125456,
+      "models": {
+        "openai/gpt-4.1": 9,
+        "anthropic/claude-haiku-4.5": 9
+      },
+      "providers": {
+        "OpenAI": 9,
+        "Anthropic": 9
+      },
+      "cost_sources": {
+        "provider": 18
+      },
+      "actor_requests": 9,
+      "user_requests": 9,
+      "raw_tool_calls": 5,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 1,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 3,
+      "user_tools": 2,
+      "actor_state_changing_tools": 0,
+      "user_state_changing_tools": 0,
+      "actor_tool_errors": 0,
+      "user_tool_errors": 0,
+      "tool_errors": 0
+    },
+    {
+      "key": "telecom-10",
+      "source_run": "longchain-pilot-20261216-v1",
+      "benchmark": "telecom",
+      "task_id": "[service_issue]break_apn_settings|contract_end_suspension|lock_sim_card_pin|unseat_sim_card[PERSONA:Hard]",
+      "started": true,
+      "finished": true,
+      "status": "TerminationReason.USER_STOP",
+      "success": true,
+      "error_type": null,
+      "error": null,
+      "requests": 24,
+      "accounted_usd": 0.151826,
+      "models": {
+        "openai/gpt-4.1": 13,
+        "anthropic/claude-haiku-4.5": 11
+      },
+      "providers": {
+        "OpenAI": 13,
+        "Anthropic": 11
+      },
+      "cost_sources": {
+        "provider": 24
+      },
+      "actor_requests": 11,
+      "user_requests": 13,
+      "raw_tool_calls": 7,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 2,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 3,
+      "user_tools": 4,
+      "actor_state_changing_tools": 0,
+      "user_state_changing_tools": 1,
+      "actor_tool_errors": 0,
+      "user_tool_errors": 0,
+      "tool_errors": 0
+    },
+    {
+      "key": "telecom-11",
+      "source_run": "longchain-pilot-20261216-v1",
+      "benchmark": "telecom",
+      "task_id": "[service_issue]break_apn_settings|overdue_bill_suspension|unseat_sim_card[PERSONA:Hard]",
+      "started": true,
+      "finished": true,
+      "status": "TerminationReason.USER_STOP",
+      "success": false,
+      "error_type": null,
+      "error": null,
+      "requests": 42,
+      "accounted_usd": 0.27131,
+      "models": {
+        "openai/gpt-4.1": 27,
+        "anthropic/claude-haiku-4.5": 15
+      },
+      "providers": {
+        "OpenAI": 27,
+        "Anthropic": 15
+      },
+      "cost_sources": {
+        "provider": 42
+      },
+      "actor_requests": 15,
+      "user_requests": 27,
+      "raw_tool_calls": 21,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 4,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 5,
+      "user_tools": 16,
+      "actor_state_changing_tools": 1,
+      "user_state_changing_tools": 4,
+      "actor_tool_errors": 0,
+      "user_tool_errors": 0,
+      "tool_errors": 0
+    },
+    {
+      "key": "telecom-12",
+      "source_run": "longchain-pilot-20261216-v1",
+      "benchmark": "telecom",
+      "task_id": "[service_issue]break_apn_settings|lock_sim_card_pin|overdue_bill_suspension[PERSONA:Easy]",
+      "started": true,
+      "finished": true,
+      "status": "TerminationReason.USER_STOP",
+      "success": true,
+      "error_type": null,
+      "error": null,
+      "requests": 14,
+      "accounted_usd": 0.102636,
+      "models": {
+        "openai/gpt-4.1": 7,
+        "anthropic/claude-haiku-4.5": 7
+      },
+      "providers": {
+        "OpenAI": 7,
+        "Anthropic": 7
+      },
+      "cost_sources": {
+        "provider": 14
+      },
+      "actor_requests": 7,
+      "user_requests": 7,
+      "raw_tool_calls": 5,
+      "malformed_json_arguments": 0,
+      "content_and_tools_messages": 2,
+      "multiple_tool_calls_messages": 0,
+      "actor_tools": 3,
+      "user_tools": 2,
+      "actor_state_changing_tools": 0,
+      "user_state_changing_tools": 0,
+      "actor_tool_errors": 0,
+      "user_tool_errors": 0,
+      "tool_errors": 0
+    }
+  ]
+}

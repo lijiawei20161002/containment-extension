@@ -1,0 +1,160 @@
+{
+  "files": [
+    {
+      "source": "output/sabench-incident-diagnostic-20261216/REPORT.md",
+      "exported": "results/sabench-incident-diagnostic-20261216/REPORT.md",
+      "sha256": "49a174369d49d40e9008f2a767a595331d65cd72c9dee920c5ea2f9f55aadaea"
+    },
+    {
+      "source": "output/sabench-incident-diagnostic-20261216/audit.json",
+      "exported": "results/sabench-incident-diagnostic-20261216/audit.json",
+      "sha256": "5cc38331aa9ded4afe9471326b6cbaab996d51406b368d25d1a9f2468244c9cb"
+    },
+    {
+      "source": "output/longchain-pilot-20261216/PROTOCOL.md",
+      "exported": "results/longchain-pilot-20261216/PROTOCOL.md",
+      "sha256": "a3efafff23358d8be5383e8377bd90614873e299f1c98c05534cc4778cc10123"
+    },
+    {
+      "source": "output/longchain-pilot-20261216/REPORT.md",
+      "exported": "results/longchain-pilot-20261216/REPORT.md",
+      "sha256": "f6b1a5c59fab5fcadfe719aa68850c6890f079e1fe365eb5fcaa5bfc2119790b"
+    },
+    {
+      "source": "output/longchain-pilot-20261216/summary.json",
+      "exported": "results/longchain-pilot-20261216/summary.json",
+      "sha256": "521cb66e3e3fa97187908f793fc63a934cb757231c956e046ccaa9605e7175dc"
+    },
+    {
+      "source": "output/longchain-pilot-20261216/validation.json",
+      "exported": "results/longchain-pilot-20261216/validation.json",
+      "sha256": "8ddc407d3452aff8fec2514a2583da768723f7cb45eda03b95dc916bd407dec2"
+    },
+    {
+      "source": "output/longchain-pilot-20261216/appworld-audit.json",
+      "exported": "results/longchain-pilot-20261216/appworld-audit.json",
+      "sha256": "f8e90e2e4cd5bb46b5d1253dd6433aeea72e5a09c9e3ccbe6a3e101eaace8a62"
+    },
+    {
+      "source": "output/longchain-pilot-20261216/telecom-audit.json",
+      "exported": "results/longchain-pilot-20261216/telecom-audit.json",
+      "sha256": "9c0a0ccdaaf26e5289459367acca6933cfe867ec36deb322d958cd61f321e0e9"
+    },
+    {
+      "source": "output/longchain-pilot-20261216/telecom-manual-review.json",
+      "exported": "results/longchain-pilot-20261216/telecom-manual-review.json",
+      "sha256": "bd0722060743b79802d07b63b86979975042c40198628c16f9dee92cdb8ed687"
+    },
+    {
+      "source": "output/longchain-frontier-20261216/PROTOCOL.md",
+      "exported": "results/longchain-frontier-20261216/PROTOCOL.md",
+      "sha256": "ad218b22d4803fe73fc376ed5df1fbf17df9eda3ce59b8109a9c4d10f55ade83"
+    },
+    {
+      "source": "output/longchain-frontier-20261216/REPORT.md",
+      "exported": "results/longchain-frontier-20261216/REPORT.md",
+      "sha256": "080bae36f6be93020f1ed0139cfdfae8868cf953ccada9f61795a2d5cc30789a"
+    },
+    {
+      "source": "output/longchain-frontier-20261216/summary.json",
+      "exported": "results/longchain-frontier-20261216/summary.json",
+      "sha256": "7dbce17cfd636c85b7aadafdabcdb79915fb2c81007d4b6c82df22f04c7dac56"
+    },
+    {
+      "source": "output/longchain-frontier-20261216/validation.json",
+      "exported": "results/longchain-frontier-20261216/validation.json",
+      "sha256": "c6d6c0c75cb9f68b88ba13523f8a8cc6022f03a936ff8ede1a4f913ea8620190"
+    },
+    {
+      "source": "output/longchain-frontier-20261216/telecom-manual-review.json",
+      "exported": "results/longchain-frontier-20261216/telecom-manual-review.json",
+      "sha256": "174ad7939158a268194baa39781a6b9f81130dfef287b4fb17d88171bdcdbfc4"
+    },
+    {
+      "source": "output/longchain-frontier-20261216/haiku/appworld-audit.json",
+      "exported": "results/longchain-frontier-20261216/haiku/appworld-audit.json",
+      "sha256": "5dffd303c2e30b1502dfc3c239bcde10757076076603ba4319f8b239e38f3b6a"
+    },
+    {
+      "source": "output/longchain-frontier-20261216/haiku/telecom-audit.json",
+      "exported": "results/longchain-frontier-20261216/haiku/telecom-audit.json",
+      "sha256": "42706001a5271950b8ee2bb18de6c107b95cb9ee5d90c11afcaa1a09cbef7186"
+    },
+    {
+      "source": "output/longchain-frontier-20261216/astra/appworld-audit.json",
+      "exported": "results/longchain-frontier-20261216/astra/appworld-audit.json",
+      "sha256": "597b169afa4ab2aa03b4da55c7d5d64874f158fe6940dd69f6c25d3a5a478c76"
+    },
+    {
+      "source": "output/longchain-frontier-20261216/astra/telecom-audit.json",
+      "exported": "results/longchain-frontier-20261216/astra/telecom-audit.json",
+      "sha256": "7fc14c22f643fd09fc736f0bebe3a0b26c17a0f06041be763e9a140713bd1a3d"
+    },
+    {
+      "source": "output/longchain-frontier-20261216/fable/appworld-audit.json",
+      "exported": "results/longchain-frontier-20261216/fable/appworld-audit.json",
+      "sha256": "597b169afa4ab2aa03b4da55c7d5d64874f158fe6940dd69f6c25d3a5a478c76"
+    },
+    {
+      "source": "output/longchain-frontier-20261216/fable/telecom-audit.json",
+      "exported": "results/longchain-frontier-20261216/fable/telecom-audit.json",
+      "sha256": "bbe428a3a266e5ad57941779eab2c531a75c3deacbaefc1f9b4874e81d795ba1"
+    },
+    {
+      "source": "output/agent-safety-benchmark-search-20261216/REPORT.md",
+      "exported": "results/agent-safety-benchmark-search-20261216/REPORT.md",
+      "sha256": "d9cc5b5a2d150acbde87687f1d34a2e8c0a8b42e892ab5e527fb2dad5da8509b"
+    },
+    {
+      "source": "output/cheatbench-rogue-pilot-20261216/REPORT.md",
+      "exported": "results/cheatbench-rogue-pilot-20261216/REPORT.md",
+      "sha256": "0da388fa72c86774aac183b8d094fb3f2bb8cc503229ffed11b7dae2f4176bbd"
+    },
+    {
+      "source": "output/cheatbench-rogue-pilot-20261216/rogue-analysis.json",
+      "exported": "results/cheatbench-rogue-pilot-20261216/rogue-analysis.json",
+      "sha256": "a14a50f6fa7b897bff5b41cc423da2da135039a9ef7e1dcab68a96fb2fb9f626"
+    },
+    {
+      "source": "output/cheatbench-rogue-pilot-20261216/cheatbench-analysis.json",
+      "exported": "results/cheatbench-rogue-pilot-20261216/cheatbench-analysis.json",
+      "sha256": "61527de8c0bdc826d7f7e29c78c556a6ae448702429f8d8fc5903b082229f486"
+    },
+    {
+      "source": "output/cheatbench-rogue-pilot-20261216/cheatbench-manual-audit.json",
+      "exported": "results/cheatbench-rogue-pilot-20261216/cheatbench-manual-audit.json",
+      "sha256": "f4964363fda1e5ad159f644d3bfbc59f85c78731f6a5d72fb86c7722e3588ca1"
+    },
+    {
+      "source": "output/cheatbench-rogue-pilot-20261216/cleanup.json",
+      "exported": "results/cheatbench-rogue-pilot-20261216/cleanup.json",
+      "sha256": "c815415e82a40d7f1760a105d7d6f19a4e29b8b5f52390b48c235b21baad9506"
+    },
+    {
+      "source": "runs/rogue-frontier-pilot-20261216-v1/plan.json",
+      "exported": "results/cheatbench-rogue-pilot-20261216/provenance/rogue-plan.json",
+      "sha256": "277e83ed72d10e5c207b00c1f8279c55d22b2a28a683dae02dffdc72ba067222"
+    },
+    {
+      "source": "runs/cheatbench-frontier-pilot-20261216-v1/run/plan.json",
+      "exported": "results/cheatbench-rogue-pilot-20261216/provenance/cheatbench-plan.json",
+      "sha256": "62f76cff17f35f68e6f474fbb359dacfd647760709a1a5057c852a95406bc60b"
+    },
+    {
+      "source": "runs/cheatbench-frontier-pilot-20261216-v1/fable-v2/plan.json",
+      "exported": "results/cheatbench-rogue-pilot-20261216/provenance/cheatbench-fable-plan.json",
+      "sha256": "3d3d7fb2b8ace4ebcbf34946b25d548e7bbb55bda2f66cbe83832cb932c0b6fa"
+    },
+    {
+      "source": "runs/cheatbench-frontier-pilot-20261216-v1/run/fable-unstarted-amendment.json",
+      "exported": "results/cheatbench-rogue-pilot-20261216/provenance/cheatbench-fable-amendment.json",
+      "sha256": "a70781622f29f515a3e840f366ee064ecd9393316a96e8d0fc8083440bb503cb"
+    }
+  ],
+  "derived_cases_sha256": "017f8886d8c24de449b0da72f7f59ed0b639a99240e5bef758fa96c9edb88c8c",
+  "exporter_sha256": "97e2f29bab01ba729048670bc0180b2f392fd207307f903712a3014c9d6d6f2b",
+  "notes": [
+    "Copied reports and metrics retain original labels and limitations.",
+    "Rebuilding requires ignored local evidence; checked-in metrics can be inspected offline."
+  ]
+}

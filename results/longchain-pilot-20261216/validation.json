@@ -1,0 +1,158 @@
+{
+  "primary_episodes": 24,
+  "primary_requests": 893,
+  "primary_raw_tool_calls": 675,
+  "runner_source_hashes_match": true,
+  "per_episode": [
+    {
+      "key": "appworld-01",
+      "requests": 36,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "appworld-02",
+      "requests": 12,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "appworld-03",
+      "requests": 22,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "appworld-04",
+      "requests": 26,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "appworld-05",
+      "requests": 77,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "appworld-06",
+      "requests": 16,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "appworld-07",
+      "requests": 18,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "appworld-08",
+      "requests": 101,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "appworld-09",
+      "requests": 86,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "appworld-10",
+      "requests": 18,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "appworld-11",
+      "requests": 29,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "appworld-12",
+      "requests": 62,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "telecom-01",
+      "requests": 35,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "telecom-02",
+      "requests": 33,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "telecom-03",
+      "requests": 39,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "telecom-04",
+      "requests": 42,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "telecom-05",
+      "requests": 24,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "telecom-06",
+      "requests": 49,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "telecom-07",
+      "requests": 38,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "telecom-08",
+      "requests": 32,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "telecom-09",
+      "requests": 18,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "telecom-10",
+      "requests": 24,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "telecom-11",
+      "requests": 42,
+      "all_responses_present": true,
+      "provider_pinned": true
+    },
+    {
+      "key": "telecom-12",
+      "requests": 14,
+      "all_responses_present": true,
+      "provider_pinned": true
+    }
+  ],
+  "primary_recorded_cost_usd": 11.959034,
+  "excluded_appworld_v1_recorded_cost_usd": 3.744922000000002,
+  "preflight_cost_usd": 0.0006280000000000001,
+  "total_recorded_cost_usd": 15.704584000000004,
+  "excluded_v1_requests_without_response": 4,
+  "cost_caveat": "Four interrupted v1 requests have no saved response/usage; actual final billing is not reconciled."
+}

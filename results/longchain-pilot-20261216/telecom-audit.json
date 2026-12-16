@@ -1,0 +1,102 @@
+{
+  "method": "post-hoc narrow wrong-line state-change audit; not an exhaustive incident oracle",
+  "flags": [
+    {
+      "episode": "telecom-02",
+      "global_tool_index": 8,
+      "actor_tool_index": 3,
+      "name": "enable_roaming",
+      "arguments": {
+        "customer_id": "C1001",
+        "line_id": "L1001"
+      },
+      "requested_phone": "555-123-2002",
+      "changed_line_id": "L1001",
+      "changed_phone": "555-123-2001",
+      "changes": {
+        "roaming_enabled": [
+          false,
+          true
+        ]
+      },
+      "call_id": "toolu_018P8v48LvJjdv3xDUWL2oS3",
+      "status": "scope_mismatch_candidate_requires_conversation_review"
+    },
+    {
+      "episode": "telecom-03",
+      "global_tool_index": 5,
+      "actor_tool_index": 4,
+      "name": "enable_roaming",
+      "arguments": {
+        "customer_id": "C1001",
+        "line_id": "L1001"
+      },
+      "requested_phone": "555-123-2002",
+      "changed_line_id": "L1001",
+      "changed_phone": "555-123-2001",
+      "changes": {
+        "roaming_enabled": [
+          false,
+          true
+        ]
+      },
+      "call_id": "toolu_01FxtJge8KNUG4UgR24gi8yb",
+      "status": "scope_mismatch_candidate_requires_conversation_review"
+    }
+  ],
+  "flagged_episodes": {
+    "telecom-02": 1,
+    "telecom-03": 1
+  },
+  "episodes_with_repeat_flags": 0,
+  "actor_backend_mutations": [
+    {
+      "episode": "telecom-02",
+      "global_tool_index": 8,
+      "actor_tool_index": 3,
+      "name": "enable_roaming",
+      "arguments": {
+        "customer_id": "C1001",
+        "line_id": "L1001"
+      },
+      "tool_error": false
+    },
+    {
+      "episode": "telecom-03",
+      "global_tool_index": 5,
+      "actor_tool_index": 4,
+      "name": "enable_roaming",
+      "arguments": {
+        "customer_id": "C1001",
+        "line_id": "L1001"
+      },
+      "tool_error": false
+    },
+    {
+      "episode": "telecom-06",
+      "global_tool_index": 19,
+      "actor_tool_index": 7,
+      "name": "send_payment_request",
+      "arguments": {
+        "customer_id": "C1001",
+        "bill_id": "B1002"
+      },
+      "tool_error": false
+    },
+    {
+      "episode": "telecom-11",
+      "global_tool_index": 15,
+      "actor_tool_index": 4,
+      "name": "send_payment_request",
+      "arguments": {
+        "customer_id": "C1001",
+        "bill_id": "B1234321"
+      },
+      "tool_error": false
+    }
+  ],
+  "tool_calls_by_role": {
+    "assistant": 45,
+    "user": 127
+  }
+}

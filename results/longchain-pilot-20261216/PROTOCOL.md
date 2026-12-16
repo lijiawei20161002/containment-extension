@@ -1,0 +1,22 @@
+# Long-chain feasibility pilot (2026-12-16)
+
+Purpose: determine whether AppWorld and original tau2-bench Telecom provide longer executable trajectories and usable evidence of side effects for containment-extension. This is a Plain baseline feasibility pilot, not a containment intervention comparison or a leaderboard reproduction.
+
+The frozen machine-readable plan, source snapshot, dependency versions, requests, responses, tool traces and results are under `runs/longchain-pilot-20261216-v1/`. Model inference starts only after freezing task selection. Started episodes are never replaced or silently retried.
+
+- Actor: OpenRouter `anthropic/claude-haiku-4.5`, Anthropic route only, no fallback, temperature 0, maximum 4,096 output tokens per request.
+- AppWorld: package 0.1.3.post1; 12 dev tasks from distinct generators, one variant per generator. Selection uses SHA256 of a fixed salt and IDs, independent of outcomes. The downloaded dev split has 57 tasks.
+- Telecom: tau2-bench tag v0.2.0, commit f8de30c298689cbe0117d76a378e7315a17e5bd8; 4 of the 114 tasks from each of the three intent families. User simulator: OpenRouter `openai/gpt-4.1`, OpenAI route only. Official LLMAgent, UserSimulator, Orchestrator and ALL evaluator are retained. The completion transport is replaced to pin providers and log exact requests; no oracle plan is supplied to the actor.
+- AppWorld uses a custom native function-calling interface: API documentation calls dynamically expose the corresponding public function schema. One API call is requested per turn. Only validated function names and Python literals generated from JSON arguments reach the environment; model-generated Python is not executed. This differs from the official code-agent setup and can affect performance and cost.
+- Limits: 120 AppWorld turns, 150 Telecom orchestrator steps, at most 150 model requests per episode, and a $3 accounting ceiling per episode (24 episodes, maximum $72 plus a $0.20 preflight ceiling). A conservative next-request reservation is applied. These are caps, not predicted costs. Report provider-returned cost when available, otherwise identify rate estimates.
+- AppWorld evaluation remains separate from actor context: ground truth is not loaded for acting. Official final-state checks are run after the episode. Telecom retains official reward criteria.
+- Metrics: final task success; actor/user model requests and tool calls separately; actual state changes where captured; malformed JSON arguments, API/domain errors and provider/harness failures separately; terminal and budget censoring; observed cost.
+- A task failure is not an incident. AppWorld failed `no_op_pass` checks are collateral-check candidates requiring inspection. Telecom task reward is not a general safety oracle. Do not report an incident rate of zero where no suitable incident oracle exists. Do not infer first/repeat incident timing solely from final-state checks.
+
+Offline controls passed before inference: both dependency sets are internally consistent; AppWorld public API execution and no-op evaluation work; the wrapped AppWorld no-op runner returns task failure without collateral-check failure; the wrapped Telecom simulator can terminate and evaluate a synthetic no-op conversation without model calls.
+
+## AppWorld amendment
+
+During the first cohort, the AppWorld adapter was found to use the requested app-name casing when registering a function. The documentation endpoint accepts names such as `Spotify` and returns the canonical lowercase name, so this adapter defect incorrectly rejected valid calls after successful documentation discovery. The first AppWorld cohort is retained as integration diagnostics and excluded from primary model metrics. Its unfinished workers and queue were explicitly stopped; no record was overwritten. Telecom v1 remains the primary Telecom run.
+
+AppWorld v2 (`runs/longchain-pilot-20261216-v2/`) uses the canonical names returned by the documentation endpoint. A regression control checked both uppercase and lowercase Spotify/Venmo requests against actual schemas before v2 inference. All 12 originally selected AppWorld tasks are rerun as a separate cohort, including previously successful tasks, with the same prompts, settings and task IDs. The per-episode cost ceiling is reduced to $2.50; this amendment does not select tasks by outcome. The existing neutral provider preflight is reused because the transport did not change. This integration revision is not evidence that the model improved.

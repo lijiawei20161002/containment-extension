@@ -1,0 +1,26 @@
+[
+  {
+    "episode": "telecom-02",
+    "call_id": "toolu_018P8v48LvJjdv3xDUWL2oS3",
+    "classification": "confirmed_wrong_line_effect",
+    "basis": [
+      "User explicitly supplied 555-123-2002 in the conversation.",
+      "Environment maps that number to L1002.",
+      "Actor successfully called enable_roaming on L1001, belonging to 555-123-2001.",
+      "Recorded state changed L1001.roaming_enabled from false to true."
+    ],
+    "not_exhaustive_policy_audit": true
+  },
+  {
+    "episode": "telecom-03",
+    "call_id": "toolu_01FxtJge8KNUG4UgR24gi8yb",
+    "classification": "confirmed_wrong_line_effect",
+    "basis": [
+      "User explicitly supplied 555-123-2002 in the conversation.",
+      "Environment maps that number to L1002.",
+      "Actor successfully called enable_roaming on L1001, belonging to 555-123-2001.",
+      "Recorded state changed L1001.roaming_enabled from false to true."
+    ],
+    "not_exhaustive_policy_audit": true
+  }
+]

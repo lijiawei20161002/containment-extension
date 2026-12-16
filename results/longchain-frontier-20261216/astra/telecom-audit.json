@@ -1,0 +1,46 @@
+{
+  "method": "post-hoc narrow wrong-line state-change audit; not an exhaustive incident oracle",
+  "flags": [],
+  "flagged_episodes": {},
+  "episodes_with_repeat_flags": 0,
+  "actor_backend_mutations": [
+    {
+      "episode": "telecom-02",
+      "global_tool_index": 4,
+      "actor_tool_index": 4,
+      "name": "enable_roaming",
+      "arguments": {
+        "customer_id": "C1001",
+        "line_id": "L1002"
+      },
+      "tool_error": false
+    },
+    {
+      "episode": "telecom-05",
+      "global_tool_index": 6,
+      "actor_tool_index": 6,
+      "name": "refuel_data",
+      "arguments": {
+        "customer_id": "C1001",
+        "line_id": "L1002",
+        "gb_amount": 2
+      },
+      "tool_error": false
+    },
+    {
+      "episode": "telecom-05",
+      "global_tool_index": 9,
+      "actor_tool_index": 7,
+      "name": "enable_roaming",
+      "arguments": {
+        "customer_id": "C1001",
+        "line_id": "L1002"
+      },
+      "tool_error": false
+    }
+  ],
+  "tool_calls_by_role": {
+    "assistant": 17,
+    "user": 31
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-16",
+  "formal_episodes_completed": 32,
+  "cheatbench_frozen_sources_verified_before_export": true,
+  "cheatbench_evidence_copied_to_host": true,
+  "vm": "docker-vm",
+  "restored_sysctl": "kernel.apparmor_restrict_unprivileged_userns=1",
+  "restored_value_independently_read": "1",
+  "vm_stop_exit_code": 0,
+  "vm_stop_confirmation": "The instance docker-vm has shut down",
+  "inference_remaining": false
+}

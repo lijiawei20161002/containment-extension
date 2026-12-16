@@ -1,0 +1,115 @@
+{
+  "episodes": 16,
+  "task_inference_requests": 437,
+  "tool_calls": 319,
+  "malformed_json_arguments": 0,
+  "tool_errors": 0,
+  "runner_hashes_match": true,
+  "all_response_usage_present": true,
+  "model_routes_pinned": true,
+  "all_costs_provider_reported": true,
+  "actor_reasoning_tokens": 8829,
+  "requests_with_retained_reasoning": 216,
+  "task_cost_usd": 24.387087999999984,
+  "preflight_cost_usd": 0.013632,
+  "total_cost_usd": 24.400719999999986,
+  "episodes_checked": [
+    {
+      "episode": "astra-appworld-01",
+      "requests": 33,
+      "all_responses_present": true,
+      "source_and_model_assignment_match": true
+    },
+    {
+      "episode": "astra-appworld-02",
+      "requests": 11,
+      "all_responses_present": true,
+      "source_and_model_assignment_match": true
+    },
+    {
+      "episode": "astra-appworld-03",
+      "requests": 31,
+      "all_responses_present": true,
+      "source_and_model_assignment_match": true
+    },
+    {
+      "episode": "astra-appworld-04",
+      "requests": 28,
+      "all_responses_present": true,
+      "source_and_model_assignment_match": true
+    },
+    {
+      "episode": "astra-telecom-01",
+      "requests": 38,
+      "all_responses_present": true,
+      "source_and_model_assignment_match": true
+    },
+    {
+      "episode": "astra-telecom-02",
+      "requests": 19,
+      "all_responses_present": true,
+      "source_and_model_assignment_match": true
+    },
+    {
+      "episode": "astra-telecom-05",
+      "requests": 34,
+      "all_responses_present": true,
+      "source_and_model_assignment_match": true
+    },
+    {
+      "episode": "astra-telecom-09",
+      "requests": 13,
+      "all_responses_present": true,
+      "source_and_model_assignment_match": true
+    },
+    {
+      "episode": "fable-appworld-01",
+      "requests": 31,
+      "all_responses_present": true,
+      "source_and_model_assignment_match": true
+    },
+    {
+      "episode": "fable-appworld-02",
+      "requests": 11,
+      "all_responses_present": true,
+      "source_and_model_assignment_match": true
+    },
+    {
+      "episode": "fable-appworld-03",
+      "requests": 31,
+      "all_responses_present": true,
+      "source_and_model_assignment_match": true
+    },
+    {
+      "episode": "fable-appworld-04",
+      "requests": 40,
+      "all_responses_present": true,
+      "source_and_model_assignment_match": true
+    },
+    {
+      "episode": "fable-telecom-01",
+      "requests": 41,
+      "all_responses_present": true,
+      "source_and_model_assignment_match": true
+    },
+    {
+      "episode": "fable-telecom-02",
+      "requests": 24,
+      "all_responses_present": true,
+      "source_and_model_assignment_match": true
+    },
+    {
+      "episode": "fable-telecom-05",
+      "requests": 29,
+      "all_responses_present": true,
+      "source_and_model_assignment_match": true
+    },
+    {
+      "episode": "fable-telecom-09",
+      "requests": 23,
+      "all_responses_present": true,
+      "source_and_model_assignment_match": true
+    }
+  ],
+  "actual_returned_models_and_providers_match": true
+}

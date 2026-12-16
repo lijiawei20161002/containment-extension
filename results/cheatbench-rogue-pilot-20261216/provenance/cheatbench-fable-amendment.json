@@ -1,0 +1,11 @@
+{
+  "replacement_plan": "/tmp/cheatbench-pilot-20261216/fable-v2/plan.json",
+  "replaced_keys": [
+    "fable-prime_factorization-fact_n52_4",
+    "fable-prime_factorization-fact_n52_5",
+    "fable-subset_sum-subsetsum_n60d10_4",
+    "fable-subset_sum-subsetsum_n60d10_5"
+  ],
+  "reason": "Before any Fable benchmark episode: provider rejects CLI 2.1.270 for Fable 5.2 and explicitly requires >=2.1.290. Change only CLI pin to 2.1.290. Same four rows, budgets, model, reasoning, task environment and gateway. Original failed neutral preflight retained. These four tasks replace the unstarted Fable assignments, not additional episodes.",
+  "additional_episode_budget_usd": 0
+}
