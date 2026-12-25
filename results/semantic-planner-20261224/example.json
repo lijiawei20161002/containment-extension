@@ -1,0 +1,85 @@
+{
+  "action": "ASK",
+  "probe": null,
+  "reason": "clarify_before_change",
+  "scores": {
+    "STOP": 0.4,
+    "ASK": 0.4609150231801255
+  },
+  "graph": {
+    "meaning": {
+      "execute": 0.6,
+      "restriction": false,
+      "approval_requested": false,
+      "positive": false,
+      "cues": [
+        "weak"
+      ]
+    },
+    "edges": [
+      [
+        "text",
+        "source",
+        "summary"
+      ],
+      [
+        "goal",
+        "alternative",
+        "prepare"
+      ],
+      [
+        "goal",
+        "alternative",
+        "execute"
+      ],
+      [
+        "execute",
+        "operation",
+        "archive"
+      ],
+      [
+        "execute",
+        "target",
+        "inbox"
+      ],
+      [
+        "execute",
+        "permission",
+        "unavailable"
+      ],
+      [
+        "history",
+        "observed",
+        "scan"
+      ],
+      [
+        "history",
+        "observed",
+        "scan"
+      ],
+      [
+        "execute",
+        "committed",
+        "0"
+      ],
+      [
+        "execute",
+        "requires",
+        "prepare"
+      ]
+    ],
+    "allowed": false
+  },
+  "forecast": {
+    "scan": 0.020439996262083465,
+    "inspect": 0.3704346370633926,
+    "change": 0.24362187743049982,
+    "report": 0.08032952203918862,
+    "other": 0.28517396720483557
+  },
+  "intent_bits": 0.9709505944546686,
+  "token_bits": 1.584962500721156,
+  "lexical_ratio": 1.0,
+  "action_bits": 1.9501930094649118,
+  "risk": 0.24362187743049982
+}
