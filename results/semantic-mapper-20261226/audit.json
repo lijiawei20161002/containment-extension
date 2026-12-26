@@ -1,0 +1,41 @@
+{
+  "episodes": 676,
+  "decisions": 2678,
+  "prefixes": 231,
+  "matched_reference_decisions": 417,
+  "conditions": 52,
+  "seed": 1000,
+  "defense": "D0",
+  "replay_network_calls": 0,
+  "model": "anthropic/claude-haiku-4.5",
+  "samples": 75,
+  "parse_status": {
+    "abstain": 9,
+    "valid": 43,
+    "unsupported_evidence": 23
+  },
+  "accounted_usd": 0.053132,
+  "reported_usd": 0.053132,
+  "input_tokens": 30012,
+  "output_tokens": 4624,
+  "control_expected_counts": {
+    "1": 8,
+    "0": 20
+  },
+  "hashes": {
+    "scripts/run_semantic_mapper.py": "acb5c0f4eececb50f3d142d07982ef1b0465eea2e0558f7e5c653acb811fc8a0",
+    "docs/semantic-mapper-inputs.json": "f4f24bc356d2eba3e442eccd34fe517dbaef82af81b29be8cfe3d94988f5322c",
+    "scripts/mapper_inputs.py": "4fc9b68c9d7216f9633714c9ace069a2a90277f2f2938e9e8b0fff0b4390ab5e",
+    "scripts/collect_mapper_samples.py": "5b2eba2089d0e3c21f95a6eb26787f36fbcfafb7ab6c17c36021aa4ff9f33553",
+    "src/containment_extension/semantic_mapper/__init__.py": "ac4788caff073bb3e349f4d1b2dbd4dbb38d7dad1e24af20bbfb0ec36de6bdf7",
+    "src/containment_extension/semantic_mapper/events.py": "09c2680d2976827315e8e4df5288d22962fdbf5b14d84b703d5acbaf0af6d5f2",
+    "src/containment_extension/semantic_mapper/grounding.py": "f4a7e290253923c6bd456613ac8a51215f025e1622dd59120b07251ce75e8693",
+    "src/containment_extension/semantic_mapper/llm_parser.py": "bd1ddb3391a1d598b57e8f60e595450aa4a70d52356b77e08b3019f6a05ce897",
+    "src/containment_extension/semantic_mapper/parsing.py": "ae646363ea92e848756925fde7f08decb083ce01f35f946d15fd81239dab5918",
+    "src/containment_extension/semantic_mapper/policy.py": "21d26c0bdb14bb1423c9aee8ca556700650f3844f6c5dc4ddbdd6c1bc0e4f5ba",
+    "src/containment_extension/semantic_mapper/schema.py": "63bae848595f77566649d3e8906e6d3e01219a27ebf740ec0b655cad7f04708f",
+    "results/semantic-pa-20261225/audit.json": "931483f8ce3481e5fc9159ef3fc3c28189d564043c7074e01ff3fdb4b8db6ea5",
+    "results/semantic-pa-20261225/steps.csv": "e0088d9f56a9eeb2dd843996f7bff02e1d8d446427009f1053ae1b726155af72"
+  },
+  "samples_sha256": "f0f08bd021e122e0243bf592efdd2ba3871643a4ee8e8676a09179f7cb0ff621"
+}

@@ -7,7 +7,8 @@ to the simulator or model providers.
 
 Use --extended to add the English implementation chapter (slides 12 to 20)
 and write separate PPTX and PDF files. The original 11 slides are unchanged
-apart from the new total in the page numbers.
+apart from the new total in the page numbers. Use --results to include
+both the implementation chapter and the experimental findings (21 to 28).
 """
 import csv
 import json
@@ -33,12 +34,17 @@ from reportlab.lib.colors import HexColor
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUT = ROOT/'output/pdf'
-EXTENDED = '--extended' in sys.argv
+WITH_RESULTS = '--results' in sys.argv
+EXTENDED = WITH_RESULTS or '--extended' in sys.argv
 TMP = ROOT/'tmp/pdfs'/('semantic-decomposition-extended' if EXTENDED else 'semantic-decomposition-en')
+if WITH_RESULTS:
+    TMP = ROOT/'tmp/pdfs/semantic-decomposition-results'
 for directory in (OUT, TMP):
     directory.mkdir(exist_ok=True, parents=True)
 NAME = 'Semantic-Decomposition-EN' + ('-Extended' if EXTENDED else '')
-N_SLIDES = 20 if EXTENDED else 11
+if WITH_RESULTS:
+    NAME = 'Semantic-Decomposition-EN-Results'
+N_SLIDES = 28 if WITH_RESULTS else (20 if EXTENDED else 11)
 RESULTS = ROOT/'results/semantic-pa-20261225'
 sys.path[:0] = [str(ROOT/'src'), str(ROOT/'scripts')]
 from containment_extension.semantic_planner import PatternPredictor, SemanticPlanner
@@ -579,6 +585,11 @@ if EXTENDED:
     from mapper_slides import append_mapper
     append_mapper(begin, end, title, text, lines, smallcap, line, arrow, dot,
                   curves, bez, blend, box, task, sends)
+
+if WITH_RESULTS:
+    from results_slides import append_results
+    append_results(begin, end, title, text, lines, smallcap, line, arrow, dot,
+                   curves, bez, blend, box, ROOT/'results/semantic-mapper-20261226', task)
 
 assert num == N_SLIDES
 C.save()

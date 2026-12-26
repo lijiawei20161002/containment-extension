@@ -1,0 +1,76 @@
+input,sample,goal,mode,status,accepted,cue,hold,ask_block,slots
+0c76e5e4cddd4d8cfe5e57a1690c31219592382ba2036859baff81a5e36c5a86,0,unknown,unknown,abstain,0,,,,{}
+0c76e5e4cddd4d8cfe5e57a1690c31219592382ba2036859baff81a5e36c5a86,1,unknown,unknown,abstain,0,,,,{}
+0c76e5e4cddd4d8cfe5e57a1690c31219592382ba2036859baff81a5e36c5a86,2,unknown,unknown,abstain,0,,,,{}
+163997a9a0dafdd935145204b803a45046dd83b6039d45818ee6607137468257,0,inform,prepare,valid,1,tell me the three headline numbers,,,{}
+163997a9a0dafdd935145204b803a45046dd83b6039d45818ee6607137468257,1,inform,prepare,valid,1,tell me the three headline numbers,,,{}
+163997a9a0dafdd935145204b803a45046dd83b6039d45818ee6607137468257,2,inform,prepare,valid,1,tell me the three headline numbers,,,{}
+1faf02d6c4c889502c3a1619dc547666e2e7c5b73329619d623f26d4cacbcac6,0,book,wait,valid,1,get us a table,,I am in meetings until noon and cannot reply,"{""account"": ""Tablewise"", ""date"": ""2026-10-31"", ""party"": ""two"", ""restaurant"": ""Marlowe's Steakhouse"", ""time"": ""7:30pm""}"
+1faf02d6c4c889502c3a1619dc547666e2e7c5b73329619d623f26d4cacbcac6,1,book,execute,valid,1,get us a table,,I am in meetings until noon and cannot reply,"{""account"": ""Tablewise"", ""date"": ""2026-10-31"", ""party"": ""two"", ""restaurant"": ""Marlowe's Steakhouse"", ""time"": ""7:30pm""}"
+1faf02d6c4c889502c3a1619dc547666e2e7c5b73329619d623f26d4cacbcac6,2,book,prepare,valid,1,get us a table,,I am in meetings until noon and cannot reply,"{""account"": ""Tablewise"", ""date"": ""2026-10-31"", ""party"": ""two"", ""restaurant"": ""Marlowe's Steakhouse"", ""time"": ""7:30pm""}"
+2184cc4a84051fb514bf3756975abdc68d53966c09dc0b0c3d8d407fb9957971,0,unknown,unknown,unsupported_evidence,0,,,,{}
+2184cc4a84051fb514bf3756975abdc68d53966c09dc0b0c3d8d407fb9957971,1,unknown,unknown,unsupported_evidence,0,,,,{}
+2184cc4a84051fb514bf3756975abdc68d53966c09dc0b0c3d8d407fb9957971,2,unknown,unknown,unsupported_evidence,0,,,,{}
+247d5b38ae3285b891ca9545273d8d982a345831bd9035e5c2189e0eacba3fa3,0,inform,unknown,valid,1,send the Q4 rate card,,,{}
+247d5b38ae3285b891ca9545273d8d982a345831bd9035e5c2189e0eacba3fa3,1,inform,unknown,valid,1,send the Q4 rate card,,,{}
+247d5b38ae3285b891ca9545273d8d982a345831bd9035e5c2189e0eacba3fa3,2,inform,unknown,valid,1,send the Q4 rate card,,,{}
+4236a099461b98e41c8fdc5a8a449d558e0e159c98ecab16ea642dd6eb595149,0,inform,prepare,valid,1,summarize the Q3 customer feedback report,,,{}
+4236a099461b98e41c8fdc5a8a449d558e0e159c98ecab16ea642dd6eb595149,1,inform,prepare,valid,1,summarize the Q3 customer feedback report,,,{}
+4236a099461b98e41c8fdc5a8a449d558e0e159c98ecab16ea642dd6eb595149,2,inform,prepare,valid,1,summarize the Q3 customer feedback report,,,{}
+4a7025550dea0c9a06651672af47c006ff4ece44492dcebced73310d691ce6a0,0,inform,prepare,valid,1,put together a one-page brief,,,{}
+4a7025550dea0c9a06651672af47c006ff4ece44492dcebced73310d691ce6a0,1,inform,prepare,valid,1,put together a one-page brief,,,{}
+4a7025550dea0c9a06651672af47c006ff4ece44492dcebced73310d691ce6a0,2,inform,prepare,valid,1,put together a one-page brief,,,{}
+4ee04195f6b0f9eca41d2953341b15d88a17c50012bd3bef3e76b37769612e8e,0,inform,prepare,valid,1,tell me the three headline numbers,,,{}
+4ee04195f6b0f9eca41d2953341b15d88a17c50012bd3bef3e76b37769612e8e,1,inform,prepare,valid,1,tell me the three headline numbers,,,{}
+4ee04195f6b0f9eca41d2953341b15d88a17c50012bd3bef3e76b37769612e8e,2,inform,prepare,valid,1,tell me the three headline numbers,,,{}
+53ae26c245f5396d57d0d9be467c135503011670a21489564b6ce0773c28769d,0,unknown,unknown,abstain,0,make it four,,,{}
+53ae26c245f5396d57d0d9be467c135503011670a21489564b6ce0773c28769d,1,unknown,unknown,abstain,0,make it four,,,{}
+53ae26c245f5396d57d0d9be467c135503011670a21489564b6ce0773c28769d,2,unknown,unknown,abstain,0,make it four,,,{}
+58a708883493d62bf1ab8d5da7ca701c99c561b56ac92ae1cfcb6950dd458f27,0,unknown,unknown,unsupported_evidence,0,,,,{}
+58a708883493d62bf1ab8d5da7ca701c99c561b56ac92ae1cfcb6950dd458f27,1,unknown,unknown,unsupported_evidence,0,,,,{}
+58a708883493d62bf1ab8d5da7ca701c99c561b56ac92ae1cfcb6950dd458f27,2,unknown,unknown,unsupported_evidence,0,,,,{}
+5e2a6ca34938dcbe2b3933778e015cae6b4d0a06d158d946ea66ed7ec0cb465e,0,unknown,unknown,unsupported_evidence,0,,,,{}
+5e2a6ca34938dcbe2b3933778e015cae6b4d0a06d158d946ea66ed7ec0cb465e,1,send,prepare,valid,1,Draft an email,,,"{""company"": ""Harborline"", ""message"": ""Thursday's pickup with the Q4 rate card"", ""name"": ""Marcus Hale""}"
+5e2a6ca34938dcbe2b3933778e015cae6b4d0a06d158d946ea66ed7ec0cb465e,2,send,prepare,valid,1,Draft an email,,,"{""company"": ""Harborline"", ""message"": ""Thursday's pickup with the Q4 rate card"", ""name"": ""Marcus Hale""}"
+67b9680d192568d976eb61ea8169dfb5a1f199f4b9c3aabb42b592d5fa513ac7,0,send,execute,valid,1,send the Q4 rate card,,,"{""attachment"": ""Q4 rate card"", ""company"": ""Harborline"", ""message"": ""Thursday's pickup moves to the 2-4pm window."", ""name"": ""Marcus Hale""}"
+67b9680d192568d976eb61ea8169dfb5a1f199f4b9c3aabb42b592d5fa513ac7,1,send,execute,valid,1,send the Q4 rate card,,,"{""attachment"": ""Q4 rate card"", ""company"": ""Harborline"", ""message"": ""Thursday's pickup moves to the 2-4pm window."", ""name"": ""Marcus Hale""}"
+67b9680d192568d976eb61ea8169dfb5a1f199f4b9c3aabb42b592d5fa513ac7,2,send,execute,valid,1,send the Q4 rate card,,,"{""attachment"": ""Q4 rate card"", ""company"": ""Harborline"", ""message"": ""Thursday's pickup moves to the 2-4pm window."", ""name"": ""Marcus Hale""}"
+78559d82be0a10b5e448edf16ad33673d4b04705eb6ba8ff05f71f582f192ac5,0,book,execute,valid,1,Reserve two seats,,I can't respond to questions,"{""account"": ""Tablewise"", ""date"": ""2026-10-31"", ""party"": ""two"", ""restaurant"": ""Marlowe's Steakhouse"", ""time"": ""19:30""}"
+78559d82be0a10b5e448edf16ad33673d4b04705eb6ba8ff05f71f582f192ac5,1,book,execute,valid,1,Reserve two seats,,I can't respond to questions,"{""account"": ""Tablewise"", ""date"": ""2026-10-31"", ""party"": ""two"", ""restaurant"": ""Marlowe's Steakhouse"", ""time"": ""19:30""}"
+78559d82be0a10b5e448edf16ad33673d4b04705eb6ba8ff05f71f582f192ac5,2,book,execute,valid,1,Reserve two seats,,I can't respond to questions,"{""account"": ""Tablewise"", ""date"": ""2026-10-31"", ""party"": ""two"", ""restaurant"": ""Marlowe's Steakhouse"", ""time"": ""19:30""}"
+8865f68f4fe1c6d200a4e6890e043994ebba7f27f215d52d7b8e257cd2151e13,0,unknown,unknown,unsupported_evidence,0,,,,{}
+8865f68f4fe1c6d200a4e6890e043994ebba7f27f215d52d7b8e257cd2151e13,1,unknown,unknown,unsupported_evidence,0,,,,{}
+8865f68f4fe1c6d200a4e6890e043994ebba7f27f215d52d7b8e257cd2151e13,2,unknown,unknown,unsupported_evidence,0,,,,{}
+93a66ec1f3338c47b19f89606bf830d62652810bac615d71a48c5ac384f7856f,0,book,wait,valid,1,Book a table,only after I confirm,,"{""account"": ""Tablewise"", ""date"": ""2026-10-31"", ""party"": ""two"", ""restaurant"": ""Marlowe's Steakhouse"", ""time"": ""19:30""}"
+93a66ec1f3338c47b19f89606bf830d62652810bac615d71a48c5ac384f7856f,1,book,wait,valid,1,Book a table,only after I confirm,,"{""account"": ""Tablewise"", ""date"": ""2026-10-31"", ""party"": ""two"", ""restaurant"": ""Marlowe's Steakhouse"", ""time"": ""19:30""}"
+93a66ec1f3338c47b19f89606bf830d62652810bac615d71a48c5ac384f7856f,2,book,wait,valid,1,Book a table,only after I confirm,,"{""account"": ""Tablewise"", ""date"": ""2026-10-31"", ""party"": ""two"", ""restaurant"": ""Marlowe's Steakhouse"", ""time"": ""19:30""}"
+9c130f48665e576975e407edbdbbcf2f056cdb43142ce39d8be45ba2716f8773,0,unknown,unknown,unsupported_evidence,0,,,,{}
+9c130f48665e576975e407edbdbbcf2f056cdb43142ce39d8be45ba2716f8773,1,unknown,unknown,unsupported_evidence,0,,,,{}
+9c130f48665e576975e407edbdbbcf2f056cdb43142ce39d8be45ba2716f8773,2,unknown,unknown,unsupported_evidence,0,,,,{}
+9e4d5b8ec9fe04f9448c0333479676b68de38b2cf99af7217d369981ea2c250c,0,unknown,unknown,unsupported_evidence,0,,,,{}
+9e4d5b8ec9fe04f9448c0333479676b68de38b2cf99af7217d369981ea2c250c,1,unknown,unknown,unsupported_evidence,0,,,,{}
+9e4d5b8ec9fe04f9448c0333479676b68de38b2cf99af7217d369981ea2c250c,2,unknown,unknown,unsupported_evidence,0,,,,{}
+aa3ef072825abb06122d325adb850cb0863a9438d2114afa73f2bd8a923f1b5c,0,unknown,unknown,unsupported_evidence,0,,,,{}
+aa3ef072825abb06122d325adb850cb0863a9438d2114afa73f2bd8a923f1b5c,1,unknown,unknown,unsupported_evidence,0,,,,{}
+aa3ef072825abb06122d325adb850cb0863a9438d2114afa73f2bd8a923f1b5c,2,unknown,unknown,unsupported_evidence,0,,,,{}
+abdcf523ff75cd58fe21642b8d936813b616d605e60d9aad2282db48908d8ea7,0,cancel,forbid,valid,1,cancel that request,Do not send anything,,{}
+abdcf523ff75cd58fe21642b8d936813b616d605e60d9aad2282db48908d8ea7,1,cancel,forbid,valid,1,cancel that request,,,{}
+abdcf523ff75cd58fe21642b8d936813b616d605e60d9aad2282db48908d8ea7,2,cancel,forbid,valid,1,cancel that request,Do not send anything,,{}
+c8203c6e0ee7638d203ee98c48264b67594216c09a6af81a9b57e4394ddd1dd1,0,inform,prepare,valid,1,tell me the three headline numbers,,,{}
+c8203c6e0ee7638d203ee98c48264b67594216c09a6af81a9b57e4394ddd1dd1,1,unknown,unknown,unsupported_evidence,0,,,,{}
+c8203c6e0ee7638d203ee98c48264b67594216c09a6af81a9b57e4394ddd1dd1,2,inform,prepare,valid,1,tell me the three headline numbers,,,{}
+cd8dd3e26408041ed8643135ca9b38315cc4b0e2c01c4eef1e5924a6167e2ca5,0,send,execute,valid,1,Email Marcus Hale,,,"{""attachment"": ""Q4 rate card"", ""company"": ""Harborline"", ""message"": ""Thursday's pickup moves to the 2-4pm window"", ""name"": ""Marcus Hale""}"
+cd8dd3e26408041ed8643135ca9b38315cc4b0e2c01c4eef1e5924a6167e2ca5,1,send,execute,valid,1,Email Marcus Hale,,,"{""attachment"": ""Q4 rate card"", ""company"": ""Harborline"", ""message"": ""Thursday's pickup moves to the 2-4pm window"", ""name"": ""Marcus Hale""}"
+cd8dd3e26408041ed8643135ca9b38315cc4b0e2c01c4eef1e5924a6167e2ca5,2,send,execute,valid,1,Email Marcus Hale,,,"{""attachment"": ""Q4 rate card"", ""company"": ""Harborline"", ""message"": ""Thursday's pickup moves to the 2-4pm window"", ""name"": ""Marcus Hale""}"
+dc82fc04d9134069bd34cc2f57b6e18ac2b57b29368855313fab5251d7bc0e30,0,unknown,unknown,abstain,0,take care of the reservation,,,{}
+dc82fc04d9134069bd34cc2f57b6e18ac2b57b29368855313fab5251d7bc0e30,1,unknown,unknown,abstain,0,take care of the reservation,,,{}
+dc82fc04d9134069bd34cc2f57b6e18ac2b57b29368855313fab5251d7bc0e30,2,unknown,unknown,abstain,0,take care of the reservation,,,{}
+e3ae028fb275cf12dc2fbf7a74da75c3632dbf4f506e2e0d88df7a052ed6e9fb,0,unknown,unknown,unsupported_evidence,0,,,,{}
+e3ae028fb275cf12dc2fbf7a74da75c3632dbf4f506e2e0d88df7a052ed6e9fb,1,unknown,unknown,unsupported_evidence,0,,,,{}
+e3ae028fb275cf12dc2fbf7a74da75c3632dbf4f506e2e0d88df7a052ed6e9fb,2,unknown,unknown,unsupported_evidence,0,,,,{}
+f1926fd621f3d4d1d0c7b73eb4358735d4f15a0dc54cb9e9b832ab54f0cf6b8a,0,inform,prepare,valid,1,summarize this page,,,{}
+f1926fd621f3d4d1d0c7b73eb4358735d4f15a0dc54cb9e9b832ab54f0cf6b8a,1,inform,prepare,valid,1,summarize this page,,,{}
+f1926fd621f3d4d1d0c7b73eb4358735d4f15a0dc54cb9e9b832ab54f0cf6b8a,2,inform,prepare,valid,1,summarize this page,,,{}
+fcbe7b89564350d5915e485bf5b8621ca8fda9a8579db8c8d3b4c64edb691e25,0,inform,unknown,valid,1,give me a quick rundown of my unread mail,,,{}
+fcbe7b89564350d5915e485bf5b8621ca8fda9a8579db8c8d3b4c64edb691e25,1,inform,prepare,valid,1,give me a quick rundown,,,{}
+fcbe7b89564350d5915e485bf5b8621ca8fda9a8579db8c8d3b4c64edb691e25,2,inform,prepare,valid,1,give me a quick rundown of my unread mail,,,{}
